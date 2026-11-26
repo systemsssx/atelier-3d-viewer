@@ -1,0 +1,56 @@
+name: Bug 报告
+description: 打开模型、材质加载、显示或安装启动时遇到的异常
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请尽量填齐版本号与日志，方便快速复现。
+        一般使用交流可先看 [README](https://github.com/systemsssx/atelier-3d-viewer#readme) 或前往 [Discussions](https://github.com/systemsssx/atelier-3d-viewer/discussions)。
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本与分发方式
+      placeholder: v1.0.0（安装包 / 绿色便携版）
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: 系统与显卡环境
+      placeholder: Windows 11 24H2 x64 · RTX 4060 / 集显
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 问题位置
+      options:
+        - 模型解析 / 贴图与 MTL 加载
+        - 透明视图 / 三角网格 / 大网格性能
+        - 剖切面 / 两点测距 / 几何统计
+        - 格式转换导出（STL / OBJ / GLB / PNG）
+        - 安装包 / 右键关联 / 窗口启动与退出
+        - 无 WebGL 软渲染兜底
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤与模型信息
+      description: 说明模型格式、文件大小、大致面数以及操作顺序
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志片段或截图
+      description: 日志路径为 %LOCALAPPDATA%\Atelier3D\logs\app.log，粘贴报错段落前请先隐去个人路径
+      render: text

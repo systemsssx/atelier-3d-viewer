@@ -1,0 +1,8 @@
+# Atelier3D Sample Material
+newmtl BronzePatina
+Ka 0.22 0.18 0.12
+Kd 0.92 0.86 0.76
+Ks 0.45 0.38 0.28
+Ns 64.0
+d 1.0
+map_Kd 02_brass_patina.png

@@ -1,0 +1,24 @@
+# Build & Packaging Outputs
+dist/
+_stage_build/
+_stage_app/
+_test_install/
+host/bin/
+host/obj/
+build/*
+!build/atelier3d_setup.nsi
+
+# Large offline CJK font (shipped inside Release installers & portable zip)
+assets/fonts/NotoSerifSC-VF.ttf
+
+# Logs & Caches
+*.log
+**/__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Local workspace tracking notes
+01_项目过程记录.md
+02_项目全局总结.md
+03_文件分类与清理清单.md

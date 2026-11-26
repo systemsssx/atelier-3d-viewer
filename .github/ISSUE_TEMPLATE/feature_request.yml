@@ -1,0 +1,25 @@
+name: 功能建议
+description: 希望补充的格式支持、检视工具或界面改进
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎提出改进想法。日常使用疑问和模型显示讨论可先到 [Discussions](https://github.com/systemsssx/atelier-3d-viewer/discussions)。
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你遇到的不便
+      description: 当前在查看或检查模型时卡在哪个环节？
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望的做法
+      description: 希望它怎么交互或显示？
+    validations:
+      required: true

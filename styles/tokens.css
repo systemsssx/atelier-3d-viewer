@@ -1,0 +1,192 @@
+/* ==========================================================================
+   tokens.css — 观物 3D (Atelier 3D) 离线字体与三套五层同色系审美底座
+   严格遵循：零 #FFFFFF/#000000、零黑体/等宽字体、黄金衬线三剑客、60fps 无毛玻璃
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('../assets/fonts/CormorantGaramond-VF-latin-ext.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 112%;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('../assets/fonts/CormorantGaramond-VF-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 112%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('../assets/fonts/CormorantGaramond-Italic-VF-latin-ext.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+  size-adjust: 112%;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('../assets/fonts/CormorantGaramond-Italic-VF-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+  size-adjust: 112%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* 中西混排斜体专用族：拉丁字母与数字倾斜，中文回退 Noto Serif SC 保持端正正体 */
+@font-face {
+  font-family: 'Cormorant Garamond Italic';
+  src: url('../assets/fonts/CormorantGaramond-Italic-VF-latin-ext.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 112%;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond Italic';
+  src: url('../assets/fonts/CormorantGaramond-Italic-VF-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 112%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Cinzel';
+  src: url('../assets/fonts/Cinzel-VF-latin-ext.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Cinzel';
+  src: url('../assets/fonts/Cinzel-VF-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Noto Serif SC';
+  src: url('../assets/fonts/NotoSerifSC-VF.ttf') format('truetype');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-serif: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
+  --font-italic: 'Cormorant Garamond Italic', 'Noto Serif SC', Georgia, serif;
+  --font-display: 'Cinzel', 'Noto Serif SC', Georgia, serif;
+  --r-btn: 6px;
+  --r-sheet: 5px;
+  --r-modal: 10px;
+  --r-pill: 999px;
+  --topbar-h: 40px;
+}
+
+/* ==========================================================================
+   主视觉：U11 徕卡暗房 · 石墨铂银（哑光深石墨暗场，零蓝光零纯黑）
+   ========================================================================== */
+[data-theme="u11"] {
+  --bg-frame: #0F1012;
+  --bg-main: #141517;
+  --bg-panel: #1C1E21;
+  --bg-slot: #0F1012;
+  --bg-focus: #24272B;
+  --ink-main: #ECEEF1;
+  --ink-body: #BEC3CA;
+  --ink-muted: #818791;
+  --ink-faint: #555B64;
+  --accent-focus: #D2D6DC;
+  --accent-bright: #DFC496;
+  --accent-aux: #7E858F;
+  --rule-outer: #30353C;
+  --rule-inner: #5D646E;
+  --sem-ok: #6A9985;
+  --sem-warn: #BFA16A;
+  --sem-err: #B86D6D;
+  --sel-bg: rgba(210, 214, 220, 0.22);
+  --btn-primary-bg: #2B2F36;
+  --btn-primary-fg: #ECEEF1;
+  --btn-primary-border: #7E858F;
+  --groove-hi: rgba(236, 238, 241, 0.05);
+  --grain-image: url('../assets/tex-grain-dark.webp');
+  --stage-vignette: radial-gradient(circle at 50% 45%, rgba(36, 39, 43, 0.35) 0%, rgba(15, 16, 18, 0.72) 100%);
+}
+
+/* ==========================================================================
+   次视觉：U05 陶土赤陶 · 曜石铁墨（暖陶米灰造物台）
+   ========================================================================== */
+[data-theme="u05"] {
+  --bg-frame: #1E1917;
+  --bg-main: #F5F2EE;
+  --bg-panel: #FBF9F6;
+  --bg-slot: #EAE3DC;
+  --bg-focus: #EFE9E3;
+  --ink-main: #231C19;
+  --ink-body: #3A302B;
+  --ink-muted: #665851;
+  --ink-faint: #877870;
+  --accent-focus: #8F4833;
+  --accent-bright: #C7765C;
+  --accent-aux: #8C7759;
+  --rule-outer: #AE9A8E;
+  --rule-inner: #8F4833;
+  --sem-ok: #47634C;
+  --sem-warn: #946B34;
+  --sem-err: #8C3F30;
+  --sel-bg: rgba(143, 72, 51, 0.22);
+  --btn-primary-bg: #8F4833;
+  --btn-primary-fg: #FBF9F6;
+  --btn-primary-border: #6E3423;
+  --groove-hi: rgba(251, 249, 246, 0.75);
+  --grain-image: url('../assets/tex-grain-light.webp');
+  --stage-vignette: radial-gradient(circle at 50% 45%, rgba(251, 249, 246, 0.15) 0%, rgba(196, 182, 168, 0.35) 100%);
+}
+
+/* ==========================================================================
+   招牌皮肤：羊皮纸古籍工坊（parchment-vellum · 18 世纪西洋手稿风）
+   ========================================================================== */
+[data-theme="vellum"] {
+  --bg-frame: #18110B;
+  --bg-main: #D5C3A3;
+  --bg-panel: #DBCAB0;
+  --bg-slot: #C6B18D;
+  --bg-focus: #DFD1BA;
+  --ink-main: #241911;
+  --ink-body: #463322;
+  --ink-muted: #6B533B;
+  --ink-faint: #866C50;
+  --accent-focus: #8E6E3E;
+  --accent-bright: #C5A267;
+  --accent-aux: #8E6E3E;
+  --rule-outer: #9A805A;
+  --rule-inner: #8E6E3E;
+  --sem-ok: #3B4B2B;
+  --sem-warn: #6B4B1E;
+  --sem-err: #5E3320;
+  --sel-bg: rgba(142, 110, 62, 0.28);
+  --btn-primary-bg: linear-gradient(180deg, #402C1C 0%, #24170D 100%);
+  --btn-primary-fg: #E5D5B8;
+  --btn-primary-border: #8E6E3E;
+  --groove-hi: rgba(229, 213, 184, 0.38);
+  --grain-image: url('../assets/tex-vellum.webp');
+  --stage-vignette: radial-gradient(circle at 50% 45%, rgba(223, 209, 186, 0.12) 0%, rgba(154, 128, 90, 0.34) 100%);
+}
