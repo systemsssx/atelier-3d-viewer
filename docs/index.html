@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-skin="silver">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>LogoView · III — 观物 3D · Windows 本地三维模型查看器</title>
   <meta name="description" content="Logo Suite 三号器物：Windows 本地轻量三维模型查看器，14.77 MB 原生 WebView2 外壳，支持九种三维格式、双通道透明叠三角网格与无显卡软件投影兜底。" />
   <meta property="og:title" content="LogoView · III — 观物 3D · Windows 本地三维模型查看器" />
@@ -469,21 +469,89 @@
       font-family: var(--font-body); font-size: 13px;
     }
 
+    .loupe-legend-m {
+      display: none;
+      justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 11.8px; color: var(--ink-muted);
+      margin-bottom: 8px; padding: 0 2px;
+    }
+    .svg-scroll { width: 100%; min-width: 0; }
+    .edition-card, .edition-card > div, .hash-bar, .spec-item, .note-entry, .exhibit-frame, .placard, .mono-svg-box { min-width: 0; }
+    .hash-text { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .swipe-hint { display: none; font-size: 11.5px; color: var(--ink-faint); text-align: center; margin-top: 6px; }
+    .m-short { display: inline; }
+
     @media (max-width: 920px) {
       .gal-anchors { display: none; }
       .specimen-grid, .two-col-notes, .exhibit-row, .exhibit-row.is-rev, .edition-grid, .colophon-notes { grid-template-columns: 1fr; }
       .exhibit-row.is-rev .exhibit-frame { order: -1; }
+    }
+
+    @media (max-width: 720px) {
+      .gal-bar {
+        height: calc(46px + env(safe-area-inset-top, 0px));
+        padding: env(safe-area-inset-top, 0px) calc(12px + env(safe-area-inset-right, 0px)) 0 calc(12px + env(safe-area-inset-left, 0px));
+        gap: 8px;
+      }
+      .m-full { display: none; }
+      .suite-pill { padding: 4px 8px; font-size: 11px; letter-spacing: 0.08em; }
+      .tb-link:not(.is-primary) { display: none; }
+      .skin-btn { padding: 3px 7px; font-size: 11.5px; }
+      .tb-link.is-primary { padding: 4px 10px; font-size: 12px; }
+
+      .monograph { padding: 28px 14px 52px; }
+      .exhibit-cover { margin-bottom: 24px; }
+      .cover-kicker { font-size: 10px; letter-spacing: 0.16em; margin-bottom: 10px; }
+      .cover-title { font-size: clamp(30px, 8.8vw, 44px); white-space: nowrap; letter-spacing: 0.05em; }
+      .cover-sub { font-size: 14.4px; margin-bottom: 18px; }
+      .cover-actions { width: 100%; gap: 8px; }
+      .cover-actions .btn-primary { width: 100%; justify-content: center; padding: 10px 16px; }
+      .cover-actions .btn:not(.btn-primary) { flex: 1; justify-content: center; padding: 8px 10px; font-size: 13px; }
+
+      .loupe-plinth { padding: 10px 10px 12px; }
+      .loupe-legend-m { display: flex; }
+      .loupe-stage { touch-action: none; }
+      .loupe-tag { display: none; }
+      .loupe-knob { width: 26px; height: 26px; }
+      .loupe-knob svg { width: 13px; height: 13px; }
+      .loupe-foot { flex-direction: column; align-items: stretch; gap: 8px; }
+      .loupe-presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .preset-btn { text-align: center; padding: 6px 6px; font-size: 12px; }
+      .loupe-hint { font-size: 12px; text-align: center; }
+
+      .diamond-sep { margin: 40px 0 28px; }
+      .diamond-sep::before, .diamond-sep::after { width: 72px; }
+      .wall-title { font-size: 22px; margin-bottom: 18px; }
+      .wall-essay p { font-size: 15px; line-height: 1.9; }
+      .wall-quote { font-size: 15.2px; padding: 14px 4px; }
+
+      .gal-sec { margin-top: 44px; }
+      .gal-sec-head h2 { font-size: 20px; line-height: 1.32; }
+      .spec-item { padding: 16px 16px; }
+
+      .mono-svg-box { padding: 12px 12px 10px; }
+      .svg-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+      .mono-svg-box svg { min-width: 580px; }
+      .swipe-hint { display: block; }
+
+      .exhibit-row { gap: 14px; padding-bottom: 24px; }
+      .exhibit-frame { padding: 6px; }
+      .edition-card { padding: 16px 15px; }
+      .edition-card .btn { width: 100%; justify-content: center; }
+      .gal-footer { flex-direction: column; align-items: flex-start; gap: 10px; font-size: 12px; }
+      .lightbox { padding: 12px; }
+      .lb-bar { flex-direction: column; align-items: flex-start; gap: 8px; }
     }
   </style>
 </head>
 <body>
   <header class="gal-bar">
     <nav class="suite-nav" aria-label="Logo Suite 系列导航">
-      <a class="suite-pill" href="https://systemsssx.github.io/logocad/">I · LOGOCAD</a>
+      <a class="suite-pill" href="https://systemsssx.github.io/logocad/"><span class="m-short">I</span><span class="m-full"> · LOGOCAD</span></a>
       <span class="suite-sep">/</span>
-      <a class="suite-pill" href="https://systemsssx.github.io/logocut/">II · LOGOCUT</a>
+      <a class="suite-pill" href="https://systemsssx.github.io/logocut/"><span class="m-short">II</span><span class="m-full"> · LOGOCUT</span></a>
       <span class="suite-sep">/</span>
-      <a class="suite-pill is-here" href="#top">III · LOGOVIEW</a>
+      <a class="suite-pill is-here" href="#top"><span class="m-short">III</span><span class="m-full"> · LOGOVIEW</span></a>
     </nav>
 
     <div class="gal-anchors">
@@ -524,6 +592,11 @@
       <span class="reticle tr" aria-hidden="true"></span>
       <span class="reticle bl" aria-hidden="true"></span>
       <span class="reticle br" aria-hidden="true"></span>
+
+      <div class="loupe-legend-m">
+        <span>← 实体外观（Solid）</span>
+        <span>双通道透明 + 三角网格 →</span>
+      </div>
 
       <div class="loupe-stage" id="loupeStage">
         <img class="loupe-img-base" src="screenshots/01-gear-vellum.png" alt="LogoView · III 实体法兰齿轮视图" />
@@ -610,6 +683,7 @@
       </div>
 
       <div class="mono-svg-box">
+        <div class="svg-scroll">
         <svg viewBox="0 0 740 238" xmlns="http://www.w3.org/2000/svg">
           <g font-family="'Cormorant Garamond', 'Noto Serif SC', Georgia, serif">
             <rect x="12" y="46" width="136" height="132" rx="5" fill="var(--svg-card)" stroke="var(--rule)" stroke-width="1.2"/>
@@ -656,6 +730,8 @@
             <text x="714" y="210" text-anchor="end" font-size="10.8" fill="var(--ink-muted)">无显卡环境下旋转、剖切与测距照常可用</text>
           </g>
         </svg>
+        </div>
+        <div class="swipe-hint">← 左右滑动查看完整叠画构造图 →</div>
         <div class="mono-cap">图 III-A · 同副网格四层独立叠画，导出 STL / OBJ / GLB 时自动剥离辅助层，零污染原始坐标</div>
       </div>
 
