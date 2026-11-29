@@ -6,7 +6,7 @@ _test_install/
 host/bin/
 host/obj/
 build/*
-!build/atelier3d_setup.nsi
+!build/logoview_setup.nsi
 
 # Large offline CJK font (shipped inside Release installers & portable zip)
 assets/fonts/NotoSerifSC-VF.ttf

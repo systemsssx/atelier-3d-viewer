@@ -34,7 +34,7 @@ internal static class AppLogger
 
     public static string LogDir => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "Atelier3D", "logs");
+        "LogoView", "logs");
 
     public static string AppLogPath => Path.Combine(LogDir, "app.log");
     public static string CrashLogPath => Path.Combine(LogDir, "crash.log");
@@ -513,13 +513,13 @@ internal static class Program
                 skipIdx = serveIdx + 1;
             }
             string initialServeFile = ExtractModelPathFromArgs(args, skipIdx);
-            AppLogger.Info($"=== Atelier3D Startup (--serve-only) args=[{safeArgs}] baseDir=\"{AppContext.BaseDirectory}\" wwwDir=\"{wwwDir}\" samplesDir=\"{samplesDir}\" initialFile=\"{initialServeFile ?? ""}\" ===");
+            AppLogger.Info($"=== LogoView III Startup (--serve-only) args=[{safeArgs}] baseDir=\"{AppContext.BaseDirectory}\" wwwDir=\"{wwwDir}\" samplesDir=\"{samplesDir}\" initialFile=\"{initialServeFile ?? ""}\" ===");
 
             using var server = new LocalApiServer(wwwDir, samplesDir, initialServeFile, port);
             server.StartSync();
             Console.WriteLine($"READY {server.BaseUrl}");
             server.WaitForShutdown();
-            AppLogger.Info("Atelier3D headless server stopped.");
+            AppLogger.Info("LogoView III headless server stopped.");
             return;
         }
 
@@ -530,8 +530,8 @@ internal static class Program
         Application.ThreadException += (_, e) =>
         {
             AppLogger.WriteCrash("ThreadException", e.Exception);
-            MessageBox.Show($"观物 3D 运行异常：{e.Exception.Message}\n详情已写入：{AppLogger.AppLogPath}",
-                "观物 3D", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show($"LogoView · III 运行异常：{e.Exception.Message}\n详情已写入：{AppLogger.AppLogPath}",
+                "LogoView · III", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         };
         AppDomain.CurrentDomain.UnhandledException += (_, e) =>
         {
@@ -539,13 +539,13 @@ internal static class Program
         };
 
         string initialFile = ExtractModelPathFromArgs(args);
-        AppLogger.Info($"=== Atelier3D Startup (GUI) args=[{safeArgs}] baseDir=\"{AppContext.BaseDirectory}\" wwwDir=\"{wwwDir}\" samplesDir=\"{samplesDir}\" initialFile=\"{initialFile ?? ""}\" ===");
+        AppLogger.Info($"=== LogoView III Startup (GUI) args=[{safeArgs}] baseDir=\"{AppContext.BaseDirectory}\" wwwDir=\"{wwwDir}\" samplesDir=\"{samplesDir}\" initialFile=\"{initialFile ?? ""}\" ===");
 
         string safeUser = new string((Environment.UserName ?? "user").Where(char.IsLetterOrDigit).ToArray());
         if (string.IsNullOrEmpty(safeUser)) safeUser = "user";
 
-        string mutexName = $"Local\\Atelier3D_SingleInstance_{safeUser}";
-        string pipeName = $"Atelier3D_Pipe_{safeUser}";
+        string mutexName = $"Local\\LogoView_SingleInstance_{safeUser}";
+        string pipeName = $"LogoView_Pipe_{safeUser}";
 
         var mutex = new Mutex(true, mutexName, out bool isFirstInstance);
         bool ownsMutex = isFirstInstance;
@@ -578,8 +578,8 @@ internal static class Program
                 return;
             }
 
-            AppLogger.Warn("Stale/unresponsive Atelier3D instance detected; terminating and taking over");
-            foreach (var proc in Process.GetProcessesByName("Atelier3D"))
+            AppLogger.Warn("Stale/unresponsive LogoView instance detected; terminating and taking over");
+            foreach (var proc in Process.GetProcessesByName("LogoView"))
             {
                 try
                 {
@@ -618,7 +618,7 @@ internal static class Program
             mutex.Dispose();
         }
 
-        AppLogger.Info("=== Atelier3D Exit (GUI) ===");
+        AppLogger.Info("=== LogoView III Exit (GUI) ===");
         Environment.Exit(0);
     }
 
@@ -749,7 +749,7 @@ internal static class Program
             _wwwDir = wwwDir;
             _samplesDir = samplesDir;
 
-            Text = "观物 3D · Atelier 3D";
+            Text = "LogoView · III";
             Width = 1440;
             Height = 900;
             MinimumSize = new Size(1080, 700);
@@ -850,7 +850,7 @@ internal static class Program
 
                 string userDataDir = Path.Combine(
                     Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                    "Atelier3D", "WebView2Data");
+                    "LogoView", "WebView2Data");
                 Directory.CreateDirectory(userDataDir);
 
                 var env = await CoreWebView2Environment.CreateAsync(null, userDataDir);
@@ -894,7 +894,7 @@ internal static class Program
                 AppLogger.WriteCrash("InitWebViewAsync", ex);
                 MessageBox.Show(
                     $"初始化 WebView2 运行时失败：{ex.Message}\n详情已写入：{AppLogger.AppLogPath}",
-                    "观物 3D",
+                    "LogoView · III",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }

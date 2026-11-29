@@ -7,13 +7,13 @@
     <Nullable>disable</Nullable>
     <IsTransformWebConfigDisabled>true</IsTransformWebConfigDisabled>
     <EnableDefaultContentItems>false</EnableDefaultContentItems>
-    <AssemblyName>Atelier3D</AssemblyName>
+    <AssemblyName>LogoView</AssemblyName>
     <ApplicationIcon>..\assets\icon.ico</ApplicationIcon>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
-    <Version>1.0.0</Version>
-    <Product>观物 3D</Product>
-    <Company>Atelier3D</Company>
-    <Description>观物 3D (Atelier 3D) — 主流 3D 输出格式桌面预览与测量转换器</Description>
+    <Version>1.1.0</Version>
+    <Product>LogoView · III</Product>
+    <Company>Logo Suite</Company>
+    <Description>LogoView · III（观物 3D）— Windows 本地轻量三维模型查看器</Description>
   </PropertyGroup>
 
   <ItemGroup>

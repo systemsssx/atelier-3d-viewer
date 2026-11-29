@@ -6,32 +6,33 @@ RequestExecutionLevel admin
 !include "x64.nsh"
 !include "FileFunc.nsh"
 
-!define APP_NAME "观物 3D"
-!define APP_EN_NAME "Atelier 3D"
-!define APP_EXE "Atelier3D.exe"
-!define APP_VERSION "1.0.0"
-!define APP_PUBLISHER "Atelier3D"
-!define PROG_ID "Atelier3D.Model"
-!define UNINST_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\Atelier3D"
+!define APP_NAME "LogoView · III"
+!define APP_SHORT "LogoView III"
+!define APP_CN_NAME "观物 3D"
+!define APP_EXE "LogoView.exe"
+!define APP_VERSION "1.1.0"
+!define APP_PUBLISHER "Logo Suite"
+!define PROG_ID "LogoView.Model"
+!define UNINST_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\LogoView"
 
 Name "${APP_NAME}"
-OutFile "..\dist\Atelier3D-Setup-1.0.0-x64.exe"
-InstallDir "$PROGRAMFILES64\Atelier3D"
+OutFile "..\dist\LogoView-Setup-1.1.0-x64.exe"
+InstallDir "$PROGRAMFILES64\LogoView"
 InstallDirRegKey HKLM "${UNINST_KEY}" "InstallLocation"
-BrandingText "观物 3D · Atelier 3D v${APP_VERSION}"
+BrandingText "LogoView · III (观物 3D) v${APP_VERSION}"
 SetCompressor /SOLID lzma
 
 !define MUI_ICON "..\assets\icon.ico"
 !define MUI_UNICON "..\assets\icon.ico"
 !define MUI_ABORTWARNING
 
-Function LaunchAtelierUser
+Function LaunchLogoViewUser
   Exec '"$WINDIR\explorer.exe" "$INSTDIR\${APP_EXE}"'
 FunctionEnd
 
 !define MUI_FINISHPAGE_RUN
-!define MUI_FINISHPAGE_RUN_TEXT "立即启动 观物 3D"
-!define MUI_FINISHPAGE_RUN_FUNCTION "LaunchAtelierUser"
+!define MUI_FINISHPAGE_RUN_TEXT "立即启动 LogoView · III"
+!define MUI_FINISHPAGE_RUN_FUNCTION "LaunchLogoViewUser"
 
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_DIRECTORY
@@ -52,21 +53,21 @@ FunctionEnd
     WriteRegStr HKLM "Software\Classes\${EXT}" "" "${PROG_ID}"
   ${EndIf}
 
-  WriteRegStr HKLM "Software\Classes\${EXT}\shell\Atelier3DPreview" "" "使用 观物 3D 预览模型"
-  WriteRegStr HKLM "Software\Classes\${EXT}\shell\Atelier3DPreview" "Icon" "$INSTDIR\${APP_EXE},0"
-  WriteRegStr HKLM "Software\Classes\${EXT}\shell\Atelier3DPreview\command" "" '"$INSTDIR\${APP_EXE}" "%1"'
+  WriteRegStr HKLM "Software\Classes\${EXT}\shell\LogoViewPreview" "" "使用 LogoView · III 预览模型"
+  WriteRegStr HKLM "Software\Classes\${EXT}\shell\LogoViewPreview" "Icon" "$INSTDIR\${APP_EXE},0"
+  WriteRegStr HKLM "Software\Classes\${EXT}\shell\LogoViewPreview\command" "" '"$INSTDIR\${APP_EXE}" "%1"'
 
-  WriteRegStr HKLM "Software\Classes\SystemFileAssociations\${EXT}\shell\Atelier3DPreview" "" "使用 观物 3D 预览模型"
-  WriteRegStr HKLM "Software\Classes\SystemFileAssociations\${EXT}\shell\Atelier3DPreview" "Icon" "$INSTDIR\${APP_EXE},0"
-  WriteRegStr HKLM "Software\Classes\SystemFileAssociations\${EXT}\shell\Atelier3DPreview\command" "" '"$INSTDIR\${APP_EXE}" "%1"'
+  WriteRegStr HKLM "Software\Classes\SystemFileAssociations\${EXT}\shell\LogoViewPreview" "" "使用 LogoView · III 预览模型"
+  WriteRegStr HKLM "Software\Classes\SystemFileAssociations\${EXT}\shell\LogoViewPreview" "Icon" "$INSTDIR\${APP_EXE},0"
+  WriteRegStr HKLM "Software\Classes\SystemFileAssociations\${EXT}\shell\LogoViewPreview\command" "" '"$INSTDIR\${APP_EXE}" "%1"'
 !macroend
 
 !macro UnregisterModelExt EXT
   DeleteRegValue HKLM "Software\Classes\${EXT}\OpenWithProgids" "${PROG_ID}"
   DeleteRegKey /ifempty HKLM "Software\Classes\${EXT}\OpenWithProgids"
-  DeleteRegKey HKLM "Software\Classes\${EXT}\shell\Atelier3DPreview"
+  DeleteRegKey HKLM "Software\Classes\${EXT}\shell\LogoViewPreview"
   DeleteRegKey /ifempty HKLM "Software\Classes\${EXT}\shell"
-  DeleteRegKey HKLM "Software\Classes\SystemFileAssociations\${EXT}\shell\Atelier3DPreview"
+  DeleteRegKey HKLM "Software\Classes\SystemFileAssociations\${EXT}\shell\LogoViewPreview"
   DeleteRegKey /ifempty HKLM "Software\Classes\SystemFileAssociations\${EXT}\shell"
   DeleteRegKey /ifempty HKLM "Software\Classes\SystemFileAssociations\${EXT}"
 
@@ -84,6 +85,9 @@ Section "Install" SecMain
   nsExec::ExecToStack '"$SYSDIR\taskkill.exe" /F /IM "${APP_EXE}"'
   Pop $0
   Pop $1
+  nsExec::ExecToStack '"$SYSDIR\taskkill.exe" /F /IM "Atelier3D.exe"'
+  Pop $0
+  Pop $1
   Sleep 250
 
   SetOutPath "$INSTDIR"
@@ -92,17 +96,17 @@ Section "Install" SecMain
   WriteUninstaller "$INSTDIR\Uninstall.exe"
 
   ; 创建桌面与开始菜单快捷方式
-  CreateShortCut "$DESKTOP\${APP_NAME}.lnk" "$INSTDIR\${APP_EXE}" "" "$INSTDIR\${APP_EXE}" 0
-  CreateDirectory "$SMPROGRAMS\${APP_NAME}"
-  CreateShortCut "$SMPROGRAMS\${APP_NAME}\${APP_NAME}.lnk" "$INSTDIR\${APP_EXE}" "" "$INSTDIR\${APP_EXE}" 0
-  CreateShortCut "$SMPROGRAMS\${APP_NAME}\卸载 ${APP_NAME}.lnk" "$INSTDIR\Uninstall.exe" "" "$INSTDIR\Uninstall.exe" 0
+  CreateShortCut "$DESKTOP\${APP_SHORT}.lnk" "$INSTDIR\${APP_EXE}" "" "$INSTDIR\${APP_EXE}" 0
+  CreateDirectory "$SMPROGRAMS\LogoView"
+  CreateShortCut "$SMPROGRAMS\LogoView\${APP_SHORT}.lnk" "$INSTDIR\${APP_EXE}" "" "$INSTDIR\${APP_EXE}" 0
+  CreateShortCut "$SMPROGRAMS\LogoView\卸载 LogoView.lnk" "$INSTDIR\Uninstall.exe" "" "$INSTDIR\Uninstall.exe" 0
 
   ; 写入应用路径与卸载信息
   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\App Paths\${APP_EXE}" "" "$INSTDIR\${APP_EXE}"
   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\App Paths\${APP_EXE}" "Path" "$INSTDIR"
 
   ${GetSize} "$INSTDIR" "/S=0K" $0 $1 $2
-  WriteRegStr HKLM "${UNINST_KEY}" "DisplayName" "${APP_NAME} (${APP_EN_NAME})"
+  WriteRegStr HKLM "${UNINST_KEY}" "DisplayName" "${APP_NAME} (${APP_CN_NAME})"
   WriteRegStr HKLM "${UNINST_KEY}" "DisplayVersion" "${APP_VERSION}"
   WriteRegStr HKLM "${UNINST_KEY}" "Publisher" "${APP_PUBLISHER}"
   WriteRegStr HKLM "${UNINST_KEY}" "DisplayIcon" "$INSTDIR\${APP_EXE},0"
@@ -114,11 +118,11 @@ Section "Install" SecMain
   WriteRegDWORD HKLM "${UNINST_KEY}" "EstimatedSize" $0
 
   ; 注册统一 ProgID
-  WriteRegStr HKLM "Software\Classes\${PROG_ID}" "" "观物 3D 三维模型文件"
-  WriteRegStr HKLM "Software\Classes\${PROG_ID}" "FriendlyTypeName" "观物 3D 三维模型文件"
+  WriteRegStr HKLM "Software\Classes\${PROG_ID}" "" "LogoView · III 三维模型文件"
+  WriteRegStr HKLM "Software\Classes\${PROG_ID}" "FriendlyTypeName" "LogoView · III 三维模型文件"
   WriteRegStr HKLM "Software\Classes\${PROG_ID}\DefaultIcon" "" "$INSTDIR\${APP_EXE},0"
   WriteRegStr HKLM "Software\Classes\${PROG_ID}\shell" "" "open"
-  WriteRegStr HKLM "Software\Classes\${PROG_ID}\shell\open" "" "使用 观物 3D 打开"
+  WriteRegStr HKLM "Software\Classes\${PROG_ID}\shell\open" "" "使用 LogoView · III 打开"
   WriteRegStr HKLM "Software\Classes\${PROG_ID}\shell\open\command" "" '"$INSTDIR\${APP_EXE}" "%1"'
 
   ; 注册 9 种主流 3D 格式关联与右键菜单
@@ -158,10 +162,10 @@ Section "Uninstall"
   DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\App Paths\${APP_EXE}"
   DeleteRegKey HKLM "${UNINST_KEY}"
 
-  Delete "$DESKTOP\${APP_NAME}.lnk"
-  Delete "$SMPROGRAMS\${APP_NAME}\${APP_NAME}.lnk"
-  Delete "$SMPROGRAMS\${APP_NAME}\卸载 ${APP_NAME}.lnk"
-  RMDir "$SMPROGRAMS\${APP_NAME}"
+  Delete "$DESKTOP\${APP_SHORT}.lnk"
+  Delete "$SMPROGRAMS\LogoView\${APP_SHORT}.lnk"
+  Delete "$SMPROGRAMS\LogoView\卸载 LogoView.lnk"
+  RMDir "$SMPROGRAMS\LogoView"
 
   RMDir /r "$INSTDIR"
 

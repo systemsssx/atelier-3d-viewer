@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: 使用交流与模型显示反馈
-    url: https://github.com/systemsssx/atelier-3d-viewer/discussions
-    about: 常见格式、贴图寻址与使用心得请前往 Discussions 讨论区
-  - name: 项目介绍页（HTML Blog）
-    url: https://systemsssx.github.io/atelier-3d-viewer/
-    about: 查看完整设计说明、界面实景与下载校验信息
+  - name: LogoView · III 专题展册页
+    url: https://systemsssx.github.io/logoview/
+    about: 查看实心/透明对比滑帘、九格式标本矩阵与下载校验
+  - name: LogoView · III 讨论区
+    url: https://github.com/systemsssx/logoview/discussions
+    about: 交流模型格式兼容、大网格性能或新检视建议

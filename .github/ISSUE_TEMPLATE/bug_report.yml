@@ -7,13 +7,13 @@ body:
     attributes:
       value: |
         感谢反馈。请尽量填齐版本号与日志，方便快速复现。
-        一般使用交流可先看 [README](https://github.com/systemsssx/atelier-3d-viewer#readme) 或前往 [Discussions](https://github.com/systemsssx/atelier-3d-viewer/discussions)。
+        一般使用交流可先看 [README](https://github.com/systemsssx/logoview#readme) 或前往 [Discussions](https://github.com/systemsssx/logoview/discussions)。
 
   - type: input
     id: version
     attributes:
       label: 版本与分发方式
-      placeholder: v1.0.0（安装包 / 绿色便携版）
+      placeholder: v1.1.0（安装包 / 绿色便携版）
     validations:
       required: true
 
@@ -52,5 +52,5 @@ body:
     id: logs
     attributes:
       label: 日志片段或截图
-      description: 日志路径为 %LOCALAPPDATA%\Atelier3D\logs\app.log，粘贴报错段落前请先隐去个人路径
+      description: 日志路径为 %LOCALAPPDATA%\LogoView\logs\app.log，粘贴报错段落前请先隐去个人路径
       render: text

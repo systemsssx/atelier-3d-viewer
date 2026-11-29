@@ -14,9 +14,9 @@ import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST_DIR = os.path.join(ROOT, "dist")
-SETUP_EXE = os.path.join(DIST_DIR, "Atelier3D-Setup-1.0.0-x64.exe")
-PORTABLE_ZIP = os.path.join(DIST_DIR, "Atelier3D-Portable-1.0.0-x64.zip")
-NSI_PATH = os.path.join(ROOT, "build", "atelier3d_setup.nsi")
+SETUP_EXE = os.path.join(DIST_DIR, "LogoView-Setup-1.1.0-x64.exe")
+PORTABLE_ZIP = os.path.join(DIST_DIR, "LogoView-Portable-1.1.0-x64.zip")
+NSI_PATH = os.path.join(ROOT, "build", "logoview_setup.nsi")
 
 REQUIRED_EXTS = [".stl", ".obj", ".3mf", ".glb", ".gltf", ".ply", ".fbx", ".dae", ".off"]
 
@@ -42,9 +42,9 @@ def main():
     with zipfile.ZipFile(PORTABLE_ZIP, "r") as zf:
         names = set(zf.namelist())
         required_zip_entries = [
-            "Atelier3D.exe",
-            "Atelier3D.dll",
-            "Atelier3D.runtimeconfig.json",
+            "LogoView.exe",
+            "LogoView.dll",
+            "LogoView.runtimeconfig.json",
             "Microsoft.Web.WebView2.Core.dll",
             "Microsoft.Web.WebView2.WinForms.dll",
             "WebView2Loader.dll",
@@ -83,7 +83,7 @@ def main():
             check(entry in names, f"ZIP contains {entry}")
             check(zf.getinfo(entry).file_size > 0, f"ZIP entry non-empty: {entry}")
 
-        runtime_cfg = json.loads(zf.read("Atelier3D.runtimeconfig.json").decode("utf-8"))
+        runtime_cfg = json.loads(zf.read("LogoView.runtimeconfig.json").decode("utf-8"))
         fw_names = {fw.get("name") for fw in runtime_cfg.get("runtimeOptions", {}).get("frameworks", [])}
         check("Microsoft.AspNetCore.App" in fw_names, "Runtimeconfig references Microsoft.AspNetCore.App for Kestrel server")
         check("Microsoft.WindowsDesktop.App" in fw_names, "Runtimeconfig references Microsoft.WindowsDesktop.App")
@@ -96,14 +96,14 @@ def main():
         check('id="renderModeGroup"' not in index_html,
               "www/index.html cleanly replaces old renderModeGroup with Transparent + Triangle Mesh")
 
-    print("[3/4] Auditing NSIS script (build/atelier3d_setup.nsi)...")
+    print("[3/4] Auditing NSIS script (build/logoview_setup.nsi)...")
     with open(NSI_PATH, "rb") as nf:
         raw_nsi = nf.read()
-    check(raw_nsi.startswith(b"\xef\xbb\xbf"), "atelier3d_setup.nsi has UTF-8 BOM")
+    check(raw_nsi.startswith(b"\xef\xbb\xbf"), "logoview_setup.nsi has UTF-8 BOM")
     nsi_text = raw_nsi.decode("utf-8-sig")
     check("RequestExecutionLevel admin" in nsi_text, "RequestExecutionLevel admin present")
     check("multiUser.nsh" not in nsi_text and "SHGetKnownFolderPath" not in nsi_text, "Free of multiUser/SHGetKnownFolderPath crash source")
-    check("使用 观物 3D 预览模型" in nsi_text, "Chinese Explorer context menu label present")
+    check("使用 LogoView · III 预览模型" in nsi_text, "Chinese Explorer context menu label present")
     check("SHChangeNotify" in nsi_text, "Shell32::SHChangeNotify icon refresh present")
     for ext in REQUIRED_EXTS:
         check(f'!insertmacro RegisterModelExt "{ext}"' in nsi_text, f"NSI registers {ext}")
@@ -111,7 +111,7 @@ def main():
 
     print("[4/4] Checking clean dist/ directory...")
     dist_items = set(os.listdir(DIST_DIR))
-    check(dist_items == {"Atelier3D-Setup-1.0.0-x64.exe", "Atelier3D-Portable-1.0.0-x64.zip"},
+    check(dist_items == {"LogoView-Setup-1.1.0-x64.exe", "LogoView-Portable-1.1.0-x64.zip"},
           f"Clean dist/ contents: {sorted(dist_items)}")
 
     print("ALL .NET8 + WEBVIEW2 PACKAGING & REGISTRY AUDITS PASSED!")

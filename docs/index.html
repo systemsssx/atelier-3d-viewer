@@ -3,98 +3,76 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>观物 3D · Atelier 3D — Windows 本地轻量三维模型查看器</title>
-  <meta name="description" content="Windows 本地轻量三维模型查看器：双击文件即看，支持九种常见格式、透明与三角网格叠加、致密网格共享索引与无显卡软件投影兜底。" />
-  <meta property="og:title" content="观物 3D · Atelier 3D — Windows 本地轻量三维模型查看器" />
-  <meta property="og:description" content="双击文件直接把模型按原本的样子摆到桌面上，透明与网格可叠加，关窗即退干净。" />
-  <meta property="og:image" content="https://systemsssx.github.io/atelier-3d-viewer/social-preview.png" />
+  <title>LogoView · III — 观物 3D · Windows 本地三维模型查看器</title>
+  <meta name="description" content="Logo Suite 三号器物：Windows 本地轻量三维模型查看器，14.77 MB 原生 WebView2 外壳，支持九种三维格式、双通道透明叠三角网格与无显卡软件投影兜底。" />
+  <meta property="og:title" content="LogoView · III — 观物 3D · Windows 本地三维模型查看器" />
+  <meta property="og:description" content="双击文件直接把模型按原本的样子摆到桌面上，透明与三角网格可叠加，关窗即退干净。" />
+  <meta property="og:image" content="https://systemsssx.github.io/logoview/social-preview.png" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://systemsssx.github.io/atelier-3d-viewer/social-preview.png" />
+  <meta name="twitter:image" content="https://systemsssx.github.io/logoview/social-preview.png" />
   <link rel="icon" href="icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* ==========================================================================
-       1. 黄金衬线三剑客（离线 Cinzel / Cormorant Garamond + Noto Serif SC）
-       ========================================================================== */
     @font-face {
       font-family: 'Cinzel';
       src: url('./fonts/Cinzel-VF-latin.woff2') format('woff2');
-      font-weight: 400 700;
-      font-display: swap;
+      font-weight: 400 700; font-display: swap;
       unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
     @font-face {
       font-family: 'Cinzel';
       src: url('./fonts/Cinzel-VF-latin-ext.woff2') format('woff2');
-      font-weight: 400 700;
-      font-display: swap;
+      font-weight: 400 700; font-display: swap;
       unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
     }
     @font-face {
       font-family: 'Cormorant Garamond';
       src: url('./fonts/CormorantGaramond-VF-latin.woff2') format('woff2');
-      font-weight: 400 700;
-      font-style: normal;
-      size-adjust: 112%;
-      font-display: swap;
+      font-weight: 400 700; font-style: normal; size-adjust: 112%; font-display: swap;
       unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
     @font-face {
       font-family: 'Cormorant Garamond';
       src: url('./fonts/CormorantGaramond-VF-latin-ext.woff2') format('woff2');
-      font-weight: 400 700;
-      font-style: normal;
-      size-adjust: 112%;
-      font-display: swap;
+      font-weight: 400 700; font-style: normal; size-adjust: 112%; font-display: swap;
       unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
     }
     @font-face {
       font-family: 'Cormorant Garamond Italic';
       src: url('./fonts/CormorantGaramond-Italic-VF-latin.woff2') format('woff2');
-      font-weight: 400 700;
-      font-style: normal;
-      size-adjust: 112%;
-      font-display: swap;
+      font-weight: 400 700; font-style: normal; size-adjust: 112%; font-display: swap;
       unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
 
     /* ==========================================================================
-       2. 三档皮肤：银盐 (U07 默认) · 暗房 (U11) · 羊皮 (软件同款)
-       严格禁 #FFFFFF 死白与 #000000 死黑
+       默认：U07 银盐黑白 · 铂金美术馆展册（无压边满幅棉纸 + 大留白）
+       可切：羊皮 (软件同款) · 暗房 (U11)
        ========================================================================== */
     :root,
     :root[data-skin="silver"] {
-      --desk-bg: #181817;
-      --folio-bg: #F7F6F3;
-      --folio-edge: #ECEBE6;
-      --folio-tex: url('./assets/tex-grain-light.webp');
-      --folio-tex-opacity: 0.22;
+      --paper-bg: #F7F6F3;
       --surface: #FBFAF8;
-      --surface-recess: #EEEDE9;
-      --surface-hover: #F2F1ED;
-      --ink: #161615;
+      --recess: #EEEDE9;
+      --hover: #F2F1ED;
+      --ink-main: #161615;
       --ink-body: #323230;
       --ink-muted: #666561;
-      --ink-soft: #8E8D88;
+      --ink-faint: #91908B;
       --accent: #1D1D1C;
       --accent-aux: #686864;
-      --accent-soft: #8C8C88;
       --btn-bg: #1D1D1C;
       --btn-ink: #F4F3EF;
-      --line: #C8C7C2;
-      --line-soft: #E0DFDA;
-      --line-groove: rgba(251, 250, 248, 0.72);
-      --sel-bg: rgba(24, 24, 23, 0.13);
-      --svg-bg: #F2F1ED;
+      --rule: #C8C7C2;
+      --rule-soft: #E3E2DD;
+      --sel-bg: rgba(24, 24, 23, 0.12);
+      --svg-bg: #F1F0EC;
       --svg-card: #FBFAF8;
       --svg-fill-dark: #181817;
       --svg-ink-on-dark: #F4F3EF;
-      --svg-tint: rgba(24, 24, 23, 0.08);
-      --ok-ink: #4A5E52;
-      --ok-bg: rgba(74, 94, 82, 0.12);
+      --svg-tint: rgba(24, 24, 23, 0.07);
       --font-body: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
       --font-italic: 'Cormorant Garamond Italic', 'Noto Serif SC', Georgia, serif;
       --font-roman: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
@@ -102,1123 +80,719 @@
       --r-btn: 6px;
     }
 
+    :root[data-skin="vellum"] {
+      --paper-bg: #D8C7A8;
+      --surface: #E2D3B6;
+      --recess: #CCB895;
+      --hover: #E7D9BE;
+      --ink-main: #241911;
+      --ink-body: #3A2A1D;
+      --ink-muted: #5F4832;
+      --ink-faint: #81684D;
+      --accent: #5C3D24;
+      --accent-aux: #8E6E3E;
+      --btn-bg: #352315;
+      --btn-ink: #EFE2CC;
+      --rule: #A78E67;
+      --rule-soft: rgba(110, 80, 37, 0.24);
+      --sel-bg: rgba(142, 110, 62, 0.28);
+      --svg-bg: #CFB995;
+      --svg-card: #E2D3B6;
+      --svg-fill-dark: #352315;
+      --svg-ink-on-dark: #EFE2CC;
+      --svg-tint: rgba(92, 61, 36, 0.11);
+    }
+
     :root[data-skin="darkroom"] {
-      --desk-bg: #0D0E10;
-      --folio-bg: #141517;
-      --folio-edge: #101113;
-      --folio-tex: url('./assets/tex-grain-dark.webp');
-      --folio-tex-opacity: 0.35;
+      --paper-bg: #141517;
       --surface: #1C1E21;
-      --surface-recess: #0F1012;
-      --surface-hover: #24272B;
-      --ink: #ECEEF1;
+      --recess: #0F1012;
+      --hover: #24272B;
+      --ink-main: #ECEEF1;
       --ink-body: #BEC3CA;
       --ink-muted: #888F99;
-      --ink-soft: #636A73;
+      --ink-faint: #5D646E;
       --accent: #D2D6DC;
       --accent-aux: #9CA3AE;
-      --accent-soft: #6F7680;
       --btn-bg: #2B2F36;
       --btn-ink: #ECEEF1;
-      --line: #343A42;
-      --line-soft: #262A30;
-      --line-groove: rgba(255, 255, 255, 0.04);
+      --rule: #343A42;
+      --rule-soft: #25292F;
       --sel-bg: rgba(210, 214, 220, 0.22);
       --svg-bg: #111315;
       --svg-card: #1C1E21;
       --svg-fill-dark: #D2D6DC;
       --svg-ink-on-dark: #141517;
       --svg-tint: rgba(210, 214, 220, 0.10);
-      --ok-ink: #7CA895;
-      --ok-bg: rgba(106, 153, 133, 0.16);
-    }
-
-    :root[data-skin="vellum"] {
-      --desk-bg: #17100A;
-      --folio-bg: #D8C7A8;
-      --folio-edge: #C5B08C;
-      --folio-tex: url('./assets/tex-vellum.webp');
-      --folio-tex-opacity: 0.44;
-      --surface: #E1D1B3;
-      --surface-recess: #CBB793;
-      --surface-hover: #E7D9BE;
-      --ink: #241911;
-      --ink-body: #3A2A1D;
-      --ink-muted: #5F4832;
-      --ink-soft: #81684D;
-      --accent: #5C3D24;
-      --accent-aux: #8E6E3E;
-      --accent-soft: #9E835C;
-      --btn-bg: #352315;
-      --btn-ink: #EFE2CC;
-      --line: #A78E67;
-      --line-soft: rgba(110, 80, 37, 0.24);
-      --line-groove: rgba(247, 238, 220, 0.42);
-      --sel-bg: rgba(142, 110, 62, 0.28);
-      --svg-bg: #CFB995;
-      --svg-card: #E1D1B3;
-      --svg-fill-dark: #352315;
-      --svg-ink-on-dark: #EFE2CC;
-      --svg-tint: rgba(92, 61, 36, 0.10);
-      --ok-ink: #3B4B2B;
-      --ok-bg: rgba(59, 75, 43, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      background: var(--desk-bg);
+      background: var(--paper-bg);
       color: var(--ink-body);
       font-family: var(--font-body);
-      font-size: 15px;
-      font-weight: 540;
-      line-height: 1.82;
+      font-size: 15.2px; font-weight: 540; line-height: 1.9;
       letter-spacing: 0.015em;
       font-variant-numeric: lining-nums tabular-nums;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
-    ::selection { background: var(--sel-bg); color: var(--ink); }
-
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
-    ::-webkit-scrollbar-button { display: none; }
+    ::selection { background: var(--sel-bg); color: var(--ink-main); }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: var(--paper-bg); }
+    ::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 999px; }
 
     /* ==========================================================================
-       3. 40px 锁死防折行顶栏
+       1. 极静美术馆顶栏 (48px, 单像素银线)
        ========================================================================== */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      height: 40px;
-      background: var(--desk-bg);
-      border-bottom: 1px solid rgba(200, 199, 194, 0.16);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 22px;
+    .gal-bar {
+      position: sticky; top: 0; z-index: 60;
+      height: 48px; padding: 0 32px;
+      background: var(--paper-bg);
+      border-bottom: 1px solid var(--rule-soft);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
       white-space: nowrap;
-      overflow: hidden;
     }
-    .tb-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #EFECE6;
-      text-decoration: none;
+    .suite-nav { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .suite-pill {
+      font-family: var(--font-roman); font-size: 11px; letter-spacing: 0.14em;
+      color: var(--ink-muted); text-decoration: none;
+      padding: 4px 9px; border-radius: 4px; border: 1px solid transparent;
     }
-    .tb-mark {
-      width: 18px;
-      height: 18px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #C8C7C2;
+    .suite-pill:hover { color: var(--ink-main); border-color: var(--rule-soft); }
+    .suite-pill.is-here { color: var(--ink-main); border-color: var(--rule); background: var(--surface); font-weight: 650; }
+    .suite-sep { color: var(--ink-faint); font-size: 10px; }
+
+    .gal-anchors { display: flex; align-items: center; gap: 22px; }
+    .gal-anchors a {
+      font-size: 13px; color: var(--ink-muted); text-decoration: none;
+      letter-spacing: 0.06em; padding: 2px 0; border-bottom: 1.5px solid transparent;
     }
-    .tb-title {
-      font-family: var(--font-roman);
-      font-size: 13px;
-      letter-spacing: 0.16em;
-      font-weight: 600;
-    }
-    .tb-sub {
-      font-family: var(--font-roman);
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      color: #9A9892;
-      padding-left: 10px;
-      border-left: 1px solid rgba(200, 199, 194, 0.22);
-    }
-    .tb-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .gal-anchors a:hover, .gal-anchors a.is-active { color: var(--ink-main); border-bottom-color: var(--ink-main); }
+
+    .gal-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .skin-seg {
-      display: inline-flex;
-      border: 1px solid rgba(200, 199, 194, 0.24);
-      border-radius: var(--r-btn);
-      overflow: hidden;
+      display: inline-flex; background: var(--recess); border: 1px solid var(--rule-soft);
+      border-radius: var(--r-btn); padding: 2px; gap: 2px;
     }
     .skin-btn {
-      background: transparent;
-      border: none;
-      color: #B4B2AC;
-      font-family: var(--font-body);
-      font-size: 12.5px;
-      padding: 3px 10px;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
+      background: transparent; border: none; color: var(--ink-muted);
+      font-family: var(--font-body); font-size: 12px; padding: 2px 8px; border-radius: 4px; cursor: pointer;
     }
-    .skin-btn + .skin-btn { border-left: 1px solid rgba(200, 199, 194, 0.18); }
-    .skin-btn:hover { color: #F4F3EF; }
-    .skin-btn.is-active { background: rgba(244, 243, 239, 0.14); color: #F4F3EF; font-weight: 600; }
-
+    .skin-btn.is-active { background: var(--btn-bg); color: var(--btn-ink); }
     .tb-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      color: #D9D7D0;
-      text-decoration: none;
-      font-size: 12.5px;
-      padding: 3px 10px;
-      border: 1px solid rgba(200, 199, 194, 0.24);
-      border-radius: var(--r-btn);
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .tb-link:hover { background: rgba(244, 243, 239, 0.10); color: #F7F6F3; }
-    .tb-link.is-primary { background: #E9E8E3; color: #161615; border-color: #E9E8E3; font-weight: 600; }
-    .tb-link.is-primary:hover { background: #F4F3EF; }
-
-    /* ==========================================================================
-       4. 书册主容器与精密光学角标
-       ========================================================================== */
-    .stage-outer {
-      padding: 24px 18px 44px;
-      display: flex;
-      justify-content: center;
-    }
-    .folio-book {
-      position: relative;
-      width: 100%;
-      max-width: 1180px;
-      background: var(--folio-bg);
-      border: 1px solid var(--line);
-      border-radius: var(--r);
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.34), 4px 4px 0 -1px var(--folio-edge), 5px 5px 0 0 var(--line);
-      overflow: clip;
-    }
-    .folio-book::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: var(--folio-tex);
-      background-repeat: repeat;
-      opacity: var(--folio-tex-opacity);
-      pointer-events: none;
-      z-index: 0;
-    }
-    .folio-inner {
-      position: relative;
-      z-index: 1;
-      margin: 12px;
-      border: 1px solid var(--line-soft);
-      border-radius: 3px;
-      padding: 28px 34px 36px;
-    }
-    /* 四角精密光学直角标（贴合观物 3D 舞台准星） */
-    .reticle {
-      position: absolute;
-      width: 16px;
-      height: 16px;
-      pointer-events: none;
-      border-color: var(--accent-soft);
-      border-style: solid;
-      border-width: 0;
-    }
-    .reticle.tl { top: 8px; left: 8px; border-top-width: 1.5px; border-left-width: 1.5px; }
-    .reticle.tr { top: 8px; right: 8px; border-top-width: 1.5px; border-right-width: 1.5px; }
-    .reticle.bl { bottom: 8px; left: 8px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
-    .reticle.br { bottom: 8px; right: 8px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
-
-    .folio-grid {
-      display: grid;
-      grid-template-columns: 220px minmax(0, 1fr);
-      gap: 38px;
-      align-items: start;
-    }
-
-    /* ==========================================================================
-       5. 左侧无外框目录导轨 + 精简基本卡片
-       ========================================================================== */
-    .codex-rail {
-      position: sticky;
-      top: 64px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-    .rail-kicker {
-      font-family: var(--font-roman);
-      font-size: 11px;
-      letter-spacing: 0.20em;
-      color: var(--ink-soft);
-      margin-bottom: 10px;
-    }
-    .toc-list {
-      list-style: none;
-      border-left: 1px solid var(--line);
-    }
-    .toc-link {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      padding: 7px 0 7px 14px;
-      margin-left: -1px;
-      border-left: 2px solid transparent;
-      color: var(--ink-muted);
-      text-decoration: none;
-      font-size: 13.5px;
-      line-height: 1.4;
-      transition: color 0.15s ease, border-color 0.15s ease;
-    }
-    .toc-link:hover { color: var(--ink); }
-    .toc-link.is-active {
-      color: var(--ink);
-      font-weight: 650;
-      border-left-color: var(--accent);
-    }
-    .toc-roman {
-      font-family: var(--font-roman);
-      font-size: 11.5px;
-      letter-spacing: 0.10em;
-      color: var(--accent-soft);
-      min-width: 22px;
-    }
-    .meta-card {
+      font-size: 12.6px; color: var(--ink-main); text-decoration: none;
+      padding: 3px 10px; border-radius: var(--r-btn); border: 1px solid var(--rule);
       background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--r);
-      padding: 14px 15px;
     }
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      padding: 5px 0;
-      font-size: 12.8px;
-      border-bottom: 1px solid var(--line-soft);
-    }
-    .meta-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .meta-k { color: var(--ink-muted); }
-    .meta-v { color: var(--ink); font-family: var(--font-italic); font-weight: 600; text-align: right; }
+    .tb-link.is-primary { background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-bg); }
 
     /* ==========================================================================
-       6. 右侧正文阅读柱
+       2. 纪念碑式居中展册封面 + 交互式「实心 ↔ 透明叠网格」光学滑帘
        ========================================================================== */
-    .content-col { min-width: 0; }
-    .hero {
-      padding-bottom: 30px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 34px;
+    .monograph {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 58px 28px 72px;
     }
-    .hero-eyebrow {
+    .exhibit-cover {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+    .cover-kicker {
       font-family: var(--font-roman);
-      font-size: 11.5px;
-      letter-spacing: 0.22em;
-      color: var(--accent-soft);
-      margin-bottom: 10px;
+      font-size: 11.5px; letter-spacing: 0.28em;
+      color: var(--ink-faint); margin-bottom: 14px;
     }
-    .hero-title {
-      font-size: 34px;
-      font-weight: 680;
-      color: var(--ink);
-      line-height: 1.18;
-      letter-spacing: 0.04em;
-      margin-bottom: 10px;
+    .cover-title {
+      font-size: 46px; font-weight: 620; color: var(--ink-main);
+      letter-spacing: 0.08em; line-height: 1.12; margin-bottom: 10px;
     }
-    .hero-en {
-      font-family: var(--font-roman);
-      font-size: 18px;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      color: var(--ink-muted);
-      margin-left: 10px;
+    .cover-sub {
+      font-size: 17px; color: var(--ink-muted); letter-spacing: 0.06em; margin-bottom: 24px;
     }
-    .hero-lead {
-      font-size: 16px;
-      color: var(--ink-body);
-      max-width: 640px;
-      margin-bottom: 20px;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 24px;
+    .cover-actions {
+      display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 12px;
     }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 16px;
-      border-radius: var(--r-btn);
-      font-family: var(--font-body);
-      font-size: 13.8px;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      transition: background 0.15s ease, border-color 0.15s ease;
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 18px; border-radius: var(--r-btn);
+      font-family: var(--font-body); font-size: 13.8px; font-weight: 600;
+      text-decoration: none; cursor: pointer;
+      border: 1px solid var(--rule); background: var(--surface); color: var(--ink-main);
     }
-    .btn:hover { background: var(--surface-hover); border-color: var(--accent-aux); }
-    .btn-primary {
-      background: var(--btn-bg);
-      color: var(--btn-ink);
-      border-color: var(--btn-bg);
-    }
-    .btn-primary:hover { opacity: 0.92; background: var(--btn-bg); color: var(--btn-ink); }
+    .btn:hover { background: var(--hover); border-color: var(--ink-main); }
+    .btn-primary { background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-bg); }
+    .btn-primary:hover { opacity: 0.90; background: var(--btn-bg); color: var(--btn-ink); }
 
-    /* Hero 互动实景窗 */
-    .hero-stage {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--r);
-      padding: 10px;
-    }
-    .hero-shot-wrap {
+    /* 光学对比滑帘展台 */
+    .loupe-plinth {
       position: relative;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--r);
+      padding: 18px 18px 14px;
+    }
+    .reticle {
+      position: absolute; width: 11px; height: 11px; pointer-events: none;
+      border-color: var(--accent-aux); border-style: solid; border-width: 0;
+    }
+    .reticle.tl { top: 6px; left: 6px; border-top-width: 1.2px; border-left-width: 1.2px; }
+    .reticle.tr { top: 6px; right: 6px; border-top-width: 1.2px; border-right-width: 1.2px; }
+    .reticle.bl { bottom: 6px; left: 6px; border-bottom-width: 1.2px; border-left-width: 1.2px; }
+    .reticle.br { bottom: 6px; right: 6px; border-bottom-width: 1.2px; border-right-width: 1.2px; }
+
+    .loupe-stage {
+      position: relative;
+      width: 100%;
+      border: 1px solid var(--rule-soft);
       border-radius: 3px;
       overflow: hidden;
-      border: 1px solid var(--line-soft);
-      cursor: zoom-in;
-      background: var(--surface-recess);
+      user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
     }
-    .hero-shot-wrap img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-    .shot-hint {
-      position: absolute;
-      right: 10px;
-      bottom: 10px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(22, 22, 21, 0.78);
-      color: #F4F3EF;
-      font-size: 12px;
+    .loupe-img-base { display: block; width: 100%; height: auto; pointer-events: none; }
+    .loupe-overlay {
+      position: absolute; inset: 0;
+      clip-path: inset(0 0 0 50%);
       pointer-events: none;
     }
-    .hero-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 10px;
+    .loupe-overlay img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .loupe-line {
+      position: absolute; top: 0; bottom: 0; left: 50%;
+      width: 1.5px; background: var(--ink-main);
+      transform: translateX(-50%);
+      pointer-events: none;
     }
-    .hero-tab-group { display: flex; flex-wrap: wrap; gap: 6px; }
-    .pill-btn {
-      background: var(--surface-recess);
-      border: 1px solid var(--line-soft);
-      border-radius: 999px;
-      color: var(--ink-muted);
-      font-family: var(--font-body);
-      font-size: 12.5px;
-      padding: 4px 12px;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    .loupe-knob {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--surface); border: 1.5px solid var(--ink-main);
+      color: var(--ink-main);
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
     }
-    .pill-btn:hover { color: var(--ink); border-color: var(--line); }
-    .pill-btn.is-active {
-      background: var(--btn-bg);
-      color: var(--btn-ink);
-      border-color: var(--btn-bg);
+    .loupe-tag {
+      position: absolute; bottom: 14px;
+      background: rgba(22, 22, 21, 0.78); color: #F4F3EF;
+      font-size: 12px; letter-spacing: 0.08em;
+      padding: 3px 10px; border-radius: 3px; pointer-events: none;
     }
-    .hero-cap { font-size: 12.8px; color: var(--ink-muted); }
+    .loupe-tag.left { left: 14px; }
+    .loupe-tag.right { right: 14px; }
 
-    /* 章节结构与隔线 */
-    .chapter {
-      padding-bottom: 34px;
-      margin-bottom: 34px;
-      border-bottom: 1px solid var(--line-soft);
-      scroll-margin-top: 56px;
+    .loupe-foot {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule-soft);
     }
-    .chapter:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-    .chapter-head {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 20px;
+    .loupe-presets { display: flex; gap: 6px; }
+    .preset-btn {
+      background: transparent; border: 1px solid var(--rule-soft); border-radius: 999px;
+      color: var(--ink-muted); font-family: var(--font-body); font-size: 12.4px;
+      padding: 3px 12px; cursor: pointer;
     }
-    .chapter-roman {
-      font-family: var(--font-roman);
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      color: var(--accent-aux);
+    .preset-btn:hover { color: var(--ink-main); border-color: var(--rule); }
+    .preset-btn.is-active { background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-bg); }
+    .loupe-hint { font-size: 12.8px; color: var(--ink-muted); }
+
+    /* ==========================================================================
+       3. 美术馆居中展签散文 (Quiet Centered Wall Text)
+       ========================================================================== */
+    .diamond-sep {
+      margin: 64px 0 46px;
+      display: flex; align-items: center; justify-content: center; gap: 16px;
+      color: var(--ink-faint);
     }
-    .chapter-title {
-      font-size: 22px;
-      font-weight: 680;
-      color: var(--ink);
-      line-height: 1.3;
+    .diamond-sep::before, .diamond-sep::after {
+      content: ""; width: 120px; height: 1px; background: var(--rule);
+    }
+    .wall-essay {
+      max-width: 650px;
+      margin: 0 auto;
+      scroll-margin-top: 70px;
+    }
+    .wall-kicker {
+      text-align: center; font-family: var(--font-roman);
+      font-size: 11px; letter-spacing: 0.24em; color: var(--ink-faint); margin-bottom: 10px;
+    }
+    .wall-title {
+      text-align: center; font-size: 28px; font-weight: 630;
+      color: var(--ink-main); line-height: 1.3; margin-bottom: 26px;
+    }
+    .wall-essay p {
+      font-size: 16px; line-height: 2.0; color: var(--ink-body);
+      margin-bottom: 18px;
+    }
+    .wall-quote {
+      margin-top: 28px; padding: 18px 0;
+      border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+      text-align: center; font-size: 17px; font-weight: 600; color: var(--ink-main);
     }
 
-    /* 散文与定位卡 */
-    .prose-stack { display: flex; flex-direction: column; gap: 16px; margin-bottom: 22px; }
-    .prose-stack p { font-size: 15.6px; line-height: 1.94; color: var(--ink-body); }
-    .positioning-plate {
+    /* ==========================================================================
+       4. 瑞士九格式标本矩阵 (3x3 Specimen Grid)
+       ========================================================================== */
+    .gal-sec { margin-top: 66px; scroll-margin-top: 70px; }
+    .gal-sec-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding-bottom: 12px; border-bottom: 1px solid var(--ink-main);
+      margin-bottom: 26px; gap: 12px; flex-wrap: wrap;
+    }
+    .gal-sec-head h2 { font-size: 24px; font-weight: 640; color: var(--ink-main); }
+    .gal-sec-head span { font-family: var(--font-roman); font-size: 11px; letter-spacing: 0.2em; color: var(--ink-faint); }
+
+    .specimen-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--rule); border-left: 1px solid var(--rule);
+    }
+    .spec-item {
+      padding: 20px 22px;
+      border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
       background: var(--surface);
-      border: 1px solid var(--line);
-      border-left: 3px solid var(--accent);
-      border-radius: 0 var(--r) var(--r) 0;
-      padding: 15px 18px;
     }
-    .positioning-kicker {
-      font-size: 12px;
-      font-weight: 650;
-      letter-spacing: 0.14em;
-      color: var(--accent-aux);
-      margin-bottom: 4px;
+    .spec-ext {
+      font-family: var(--font-roman); font-size: 16px; font-weight: 650;
+      letter-spacing: 0.14em; color: var(--ink-main); margin-bottom: 4px;
     }
-    .positioning-text {
-      font-size: 17.5px;
-      font-weight: 660;
-      color: var(--ink);
-      line-height: 1.45;
+    .spec-role { font-size: 12.4px; color: var(--ink-faint); margin-bottom: 10px; }
+    .spec-desc { font-size: 13.8px; line-height: 1.76; color: var(--ink-body); }
+
+    /* ==========================================================================
+       5. 构造图版与双栏静谧手记
+       ========================================================================== */
+    .mono-svg-box {
+      background: var(--svg-bg); border: 1px solid var(--rule); border-radius: var(--r);
+      padding: 18px 18px 12px; margin-bottom: 24px;
+    }
+    .mono-svg-box svg { display: block; width: 100%; height: auto; }
+    .mono-cap { text-align: center; font-size: 12.6px; color: var(--ink-muted); margin-top: 10px; }
+
+    .two-col-notes {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 44px; margin-top: 26px;
+    }
+    .note-entry { padding-top: 14px; border-top: 1px solid var(--rule); }
+    .note-entry h3 { font-size: 16.5px; font-weight: 650; color: var(--ink-main); margin-bottom: 7px; }
+    .note-entry p { font-size: 14.4px; line-height: 1.86; color: var(--ink-body); }
+    .inline-code {
+      font-family: var(--font-italic); background: var(--recess);
+      border: 1px solid var(--rule-soft); border-radius: 4px;
+      padding: 1px 6px; color: var(--ink-main); font-size: 13.4px;
     }
 
-    /* 定制矢量图框 */
-    .fig-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 8px;
+    /* ==========================================================================
+       6. 展陈画廊（四幅带美术馆展签的实景图版）
+       ========================================================================== */
+    .exhibit-list { display: flex; flex-direction: column; gap: 36px; }
+    .exhibit-row {
+      display: grid; grid-template-columns: 1.35fr 0.65fr;
+      gap: 28px; align-items: end;
+      padding-bottom: 32px; border-bottom: 1px solid var(--rule-soft);
     }
-    .fig-title {
-      font-size: 14.5px;
-      font-weight: 660;
-      color: var(--ink);
-      padding-left: 10px;
-      border-left: 3px solid var(--accent);
+    .exhibit-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .exhibit-row.is-rev { grid-template-columns: 0.65fr 1.35fr; }
+    .exhibit-frame {
+      background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r);
+      padding: 10px; cursor: zoom-in;
     }
-    .fig-tag {
-      font-family: var(--font-roman);
-      font-size: 10.5px;
-      letter-spacing: 0.16em;
-      color: var(--ink-soft);
+    .exhibit-frame img { display: block; width: 100%; height: auto; border-radius: 2px; border: 1px solid var(--rule-soft); }
+    .placard {
+      padding: 14px 0 4px;
+      border-top: 1px solid var(--ink-main);
     }
-    .figure-box {
-      background: var(--svg-bg);
-      border: 1px solid var(--line);
-      border-radius: var(--r);
-      padding: 14px 14px 10px;
-      margin-bottom: 22px;
+    .placard-num {
+      font-family: var(--font-roman); font-size: 11px; letter-spacing: 0.2em;
+      color: var(--ink-faint); margin-bottom: 6px;
     }
-    .figure-box svg { display: block; width: 100%; height: auto; }
-    .fig-caption {
-      text-align: center;
-      font-size: 12.8px;
-      color: var(--ink-muted);
-      margin-top: 8px;
+    .placard h3 { font-size: 19px; font-weight: 650; color: var(--ink-main); margin-bottom: 8px; }
+    .placard p { font-size: 14.2px; line-height: 1.82; color: var(--ink-body); }
+    .placard-meta {
+      margin-top: 12px; font-family: var(--font-italic); font-size: 12.6px; color: var(--ink-muted);
     }
 
-    /* 2x2 舒朗实作条目 */
-    .entry-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px 26px;
+    /* ==========================================================================
+       7. 双版本展签取用栏 (Colophon)
+       ========================================================================== */
+    .edition-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px; margin-bottom: 24px;
     }
-    .entry-cell {
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
+    .edition-card {
+      background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r);
+      padding: 22px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
     }
-    .entry-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 7px;
-    }
-    .entry-seal {
-      width: 24px;
-      height: 24px;
-      border-radius: var(--r);
-      background: var(--btn-bg);
-      color: var(--btn-ink);
-      font-family: var(--font-body);
-      font-size: 12.5px;
-      font-weight: 650;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .entry-title { font-size: 16px; font-weight: 670; color: var(--ink); }
-    .entry-body { font-size: 14.4px; line-height: 1.82; color: var(--ink-body); }
-
-    /* 交互式流程工位 */
-    .workflow-wrap {
-      display: grid;
-      grid-template-columns: 260px minmax(0, 1fr);
-      gap: 18px;
-      align-items: stretch;
-      margin-top: 20px;
-    }
-    .wf-steps { display: flex; flex-direction: column; gap: 8px; }
-    .wf-btn {
-      text-align: left;
-      background: var(--surface);
-      border: 1px solid var(--line-soft);
-      border-radius: var(--r);
-      padding: 11px 13px;
-      cursor: pointer;
-      font-family: var(--font-body);
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    .wf-btn:hover { border-color: var(--line); background: var(--surface-hover); }
-    .wf-btn.is-active {
-      border-color: var(--accent);
-      border-left: 3px solid var(--accent);
-      background: var(--surface-hover);
-    }
-    .wf-step-num {
-      font-family: var(--font-roman);
-      font-size: 10.5px;
-      letter-spacing: 0.16em;
-      color: var(--accent-soft);
-    }
-    .wf-step-title { font-size: 14.8px; font-weight: 660; color: var(--ink); margin-top: 2px; }
-    .wf-step-desc { font-size: 12.8px; color: var(--ink-muted); line-height: 1.55; margin-top: 4px; }
-    .wf-panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--r);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .wf-img-box {
-      border-radius: 3px;
-      overflow: hidden;
-      border: 1px solid var(--line-soft);
-      cursor: zoom-in;
-    }
-    .wf-img-box img { display: block; width: 100%; height: auto; }
-    .wf-io {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      font-size: 12.8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--line-soft);
-    }
-    .wf-io strong { color: var(--ink); font-weight: 650; }
-
-    /* 画廊 */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .gal-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--r);
-      padding: 8px;
-      cursor: zoom-in;
-      transition: border-color 0.15s ease;
-    }
-    .gal-card:hover { border-color: var(--accent-aux); }
-    .gal-card img { display: block; width: 100%; height: auto; border-radius: 3px; border: 1px solid var(--line-soft); }
-    .gal-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding: 8px 4px 2px;
-      gap: 8px;
-    }
-    .gal-title { font-size: 13.8px; font-weight: 650; color: var(--ink); }
-    .gal-sub { font-size: 12px; color: var(--ink-muted); }
-
-    /* 下载与边界 */
-    .dl-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-    .dl-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--r);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .dl-title { font-size: 16px; font-weight: 670; color: var(--ink); }
-    .dl-desc { font-size: 13.6px; color: var(--ink-body); line-height: 1.72; }
+    .ed-kicker { font-family: var(--font-roman); font-size: 10.5px; letter-spacing: 0.2em; color: var(--ink-faint); }
+    .ed-title { font-size: 19px; font-weight: 660; color: var(--ink-main); margin-top: 4px; }
+    .ed-desc { font-size: 14px; color: var(--ink-body); line-height: 1.78; }
     .hash-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--surface-recess);
-      border: 1px solid var(--line-soft);
-      border-radius: var(--r);
-      padding: 6px 10px;
-      font-family: var(--font-italic);
-      font-size: 12px;
-      color: var(--ink-muted);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--recess); border: 1px solid var(--rule-soft); border-radius: var(--r);
+      padding: 6px 10px; font-family: var(--font-italic); font-size: 11.8px; color: var(--ink-muted);
     }
     .hash-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .copy-btn {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      color: var(--ink);
-      font-family: var(--font-body);
-      font-size: 12px;
-      padding: 2px 8px;
-      cursor: pointer;
-      flex-shrink: 0;
+      background: var(--surface); border: 1px solid var(--rule); border-radius: 4px;
+      color: var(--ink-main); font-family: var(--font-body); font-size: 12px;
+      padding: 2px 8px; cursor: pointer; flex-shrink: 0;
     }
-    .copy-btn:hover { background: var(--surface-hover); }
 
-    .inline-code {
-      font-family: var(--font-italic);
-      background: var(--surface-recess);
-      border: 1px solid var(--line-soft);
-      border-radius: 4px;
-      padding: 1px 6px;
-      color: var(--ink);
-      font-size: 13.6px;
+    .colophon-notes {
+      border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+      padding: 18px 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 32px;
+      font-size: 13.8px; color: var(--ink-body);
     }
-    .boundary-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--r);
-      padding: 16px 18px;
-      margin-bottom: 18px;
+    .gal-footer {
+      margin-top: 32px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 14px;
+      font-size: 12.8px; color: var(--ink-muted);
     }
-    .boundary-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
-    .boundary-list li { padding-left: 14px; position: relative; }
-    .boundary-list li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 10px;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-    }
-    .epigraph {
-      border-left: 3px solid var(--accent);
-      background: var(--surface);
-      border-top: 1px solid var(--line-soft);
-      border-right: 1px solid var(--line-soft);
-      border-bottom: 1px solid var(--line-soft);
-      border-radius: 0 var(--r) var(--r) 0;
-      padding: 13px 18px;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .doc-footer {
-      margin-top: 26px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line-soft);
-      display: flex;
-      justify-content: space-between;
-      font-size: 12.5px;
-      color: var(--ink-soft);
-    }
+    .suite-links { display: flex; align-items: center; gap: 12px; }
+    .suite-links a { color: var(--ink-body); text-decoration: none; }
+    .suite-links a:hover { color: var(--ink-main); text-decoration: underline; }
 
     /* 灯箱 */
     .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: rgba(16, 16, 15, 0.90);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
+      position: fixed; inset: 0; z-index: 90; background: rgba(18, 18, 17, 0.92);
+      display: none; align-items: center; justify-content: center; padding: 24px;
     }
     .lightbox.open { display: flex; }
     .lb-inner { max-width: 1240px; width: 100%; display: flex; flex-direction: column; gap: 10px; }
-    .lb-img { max-height: 82vh; width: auto; max-width: 100%; margin: 0 auto; border-radius: var(--r); border: 1px solid rgba(244, 243, 239, 0.22); }
-    .lb-bar { display: flex; justify-content: space-between; align-items: center; color: #ECEBE6; font-size: 13.5px; }
+    .lb-img { max-height: 82vh; width: auto; max-width: 100%; margin: 0 auto; border-radius: var(--r); border: 1px solid rgba(244, 243, 239, 0.24); }
+    .lb-bar { display: flex; justify-content: space-between; align-items: center; color: #F4F3EF; font-size: 13.5px; }
     .lb-btns { display: flex; gap: 8px; }
     .lb-btn {
-      background: rgba(244, 243, 239, 0.12);
-      border: 1px solid rgba(244, 243, 239, 0.28);
-      color: #F4F3EF;
-      border-radius: var(--r-btn);
-      padding: 4px 12px;
-      cursor: pointer;
-      font-family: var(--font-body);
-      font-size: 13px;
+      background: rgba(244, 243, 239, 0.12); border: 1px solid rgba(244, 243, 239, 0.28);
+      color: #F4F3EF; border-radius: var(--r-btn); padding: 4px 12px; cursor: pointer;
+      font-family: var(--font-body); font-size: 13px;
     }
 
-    @media (max-width: 960px) {
-      .folio-grid { grid-template-columns: 1fr; }
-      .codex-rail { position: static; }
-      .workflow-wrap, .entry-grid, .gallery-grid, .dl-grid { grid-template-columns: 1fr; }
-      .tb-sub { display: none; }
+    @media (max-width: 920px) {
+      .gal-anchors { display: none; }
+      .specimen-grid, .two-col-notes, .exhibit-row, .exhibit-row.is-rev, .edition-grid, .colophon-notes { grid-template-columns: 1fr; }
+      .exhibit-row.is-rev .exhibit-frame { order: -1; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="tb-brand" href="#top">
-      <span class="tb-mark" aria-hidden="true">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-          <polygon points="12,2 21,7 21,17 12,22 3,17 3,7"></polygon>
-          <polyline points="3,7 12,12 21,7"></polyline>
-          <line x1="12" y1="12" x2="12" y2="22"></line>
-        </svg>
-      </span>
-      <span class="tb-title">ATELIER 3D</span>
-      <span class="tb-sub">LOCAL MESH VIEWER</span>
-    </a>
-    <div class="tb-right">
-      <div class="skin-seg" role="group" aria-label="阅读色盘">
+  <header class="gal-bar">
+    <nav class="suite-nav" aria-label="Logo Suite 系列导航">
+      <a class="suite-pill" href="https://systemsssx.github.io/logocad/">I · LOGOCAD</a>
+      <span class="suite-sep">/</span>
+      <a class="suite-pill" href="https://systemsssx.github.io/logocut/">II · LOGOCUT</a>
+      <span class="suite-sep">/</span>
+      <a class="suite-pill is-here" href="#top">III · LOGOVIEW</a>
+    </nav>
+
+    <div class="gal-anchors">
+      <a href="#sec-essay">展签</a>
+      <a href="#sec-formats">格式</a>
+      <a href="#sec-arch">构造</a>
+      <a href="#sec-plates">展陈</a>
+      <a href="#sec-get">取用</a>
+    </div>
+
+    <div class="gal-right">
+      <div class="skin-seg" role="group" aria-label="展册色盘">
         <button class="skin-btn is-active" type="button" data-skin-target="silver">银盐</button>
-        <button class="skin-btn" type="button" data-skin-target="darkroom">暗房</button>
         <button class="skin-btn" type="button" data-skin-target="vellum">羊皮</button>
+        <button class="skin-btn" type="button" data-skin-target="darkroom">暗房</button>
       </div>
-      <a class="tb-link" href="https://github.com/systemsssx/atelier-3d-viewer" target="_blank" rel="noopener">仓库</a>
-      <a class="tb-link is-primary" href="https://github.com/systemsssx/atelier-3d-viewer/releases/tag/v1.0.0" target="_blank" rel="noopener">下载</a>
+      <a class="tb-link" href="https://github.com/systemsssx/logoview" target="_blank" rel="noopener">仓库</a>
+      <a class="tb-link is-primary" href="https://github.com/systemsssx/logoview/releases/tag/v1.1.0" target="_blank" rel="noopener">下载</a>
     </div>
   </header>
 
-  <div class="stage-outer" id="top">
-    <div class="folio-book">
-      <div class="folio-inner">
-        <span class="reticle tl" aria-hidden="true"></span>
-        <span class="reticle tr" aria-hidden="true"></span>
-        <span class="reticle bl" aria-hidden="true"></span>
-        <span class="reticle br" aria-hidden="true"></span>
+  <main class="monograph" id="top">
+    <!-- 纪念碑式居中展册封面 -->
+    <section class="exhibit-cover">
+      <div class="cover-kicker">LOGO SUITE · III — WINDOWS LOCAL 3D INSPECTION MONOGRAPH</div>
+      <h1 class="cover-title">LogoView · III</h1>
+      <p class="cover-sub">观物 3D · 双击文件即看结构、贴图与尺寸的本地轻量查看器</p>
+      <div class="cover-actions">
+        <a class="btn btn-primary" href="https://github.com/systemsssx/logoview/releases/download/v1.1.0/LogoView-Setup-1.1.0-x64.exe" target="_blank" rel="noopener">下载标准安装版（14.77 MB）</a>
+        <a class="btn" href="https://github.com/systemsssx/logoview/releases/download/v1.1.0/LogoView-Portable-1.1.0-x64.zip" target="_blank" rel="noopener">绿色便携包（19.88 MB）</a>
+        <a class="btn" href="https://github.com/systemsssx/logoview/discussions" target="_blank" rel="noopener">讨论区</a>
+      </div>
+    </section>
 
-        <div class="folio-grid">
-          <!-- 左侧粘性目录导轨 -->
-          <aside class="codex-rail">
-            <div>
-              <div class="rail-kicker">CODEX INDEX</div>
-              <ul class="toc-list">
-                <li><a class="toc-link is-active" href="#sec-1"><span class="toc-roman">I</span><span>只想看一眼</span></a></li>
-                <li><a class="toc-link" href="#sec-2"><span class="toc-roman">II</span><span>透明与网格叠看</span></a></li>
-                <li><a class="toc-link" href="#sec-3"><span class="toc-roman">III</span><span>外壳与文件读写</span></a></li>
-                <li><a class="toc-link" href="#sec-4"><span class="toc-roman">IV</span><span>界面实景</span></a></li>
-                <li><a class="toc-link" href="#sec-5"><span class="toc-roman">V</span><span>获取与边界</span></a></li>
-              </ul>
-            </div>
+    <!-- 光学对比滑帘展台（严格同相机视角：实心 vs 透明叠三角网格） -->
+    <section class="loupe-plinth" aria-label="实心与透明叠加三角网格对比滑帘">
+      <span class="reticle tl" aria-hidden="true"></span>
+      <span class="reticle tr" aria-hidden="true"></span>
+      <span class="reticle bl" aria-hidden="true"></span>
+      <span class="reticle br" aria-hidden="true"></span>
 
-            <div class="meta-card">
-              <div class="rail-kicker" style="margin-bottom:6px;">SPECIFICATION</div>
-              <div class="meta-row"><span class="meta-k">平台</span><span class="meta-v">Win 10 / 11 x64</span></div>
-              <div class="meta-row"><span class="meta-k">版本</span><span class="meta-v">v1.0.0</span></div>
-              <div class="meta-row"><span class="meta-k">安装包</span><span class="meta-v">14.77 MB</span></div>
-              <div class="meta-row"><span class="meta-k">便携包</span><span class="meta-v">19.88 MB</span></div>
-              <div class="meta-row"><span class="meta-k">支持格式</span><span class="meta-v">9 Formats</span></div>
-            </div>
-          </aside>
+      <div class="loupe-stage" id="loupeStage">
+        <img class="loupe-img-base" src="screenshots/01-gear-vellum.png" alt="LogoView · III 实体法兰齿轮视图" />
+        <div class="loupe-overlay" id="loupeOverlay">
+          <img src="screenshots/01b-gear-wire-same-cam.png" alt="LogoView · III 同视角透明叠加三角网格视图" />
+        </div>
+        <div class="loupe-line" id="loupeLine"></div>
+        <div class="loupe-knob" id="loupeKnob" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polyline points="9 18 3 12 9 6"></polyline>
+            <polyline points="15 6 21 12 15 18"></polyline>
+          </svg>
+        </div>
+        <span class="loupe-tag left">实体外观（Solid）</span>
+        <span class="loupe-tag right">双通道透明 + 三角网格</span>
+      </div>
 
-          <!-- 右侧主内容列 -->
-          <main class="content-col">
-            <section class="hero">
-              <div class="hero-eyebrow">WINDOWS LOCAL 3D INSPECTION TOOL</div>
-              <h1 class="hero-title">观物 3D<span class="hero-en">ATELIER 3D</span></h1>
-              <p class="hero-lead">Windows 本地轻量三维模型查看器，双击文件即可检视结构、贴图与尺寸。</p>
-              <div class="hero-actions">
-                <a class="btn btn-primary" href="https://github.com/systemsssx/atelier-3d-viewer/releases/tag/v1.0.0" target="_blank" rel="noopener">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-                  <span>下载安装包（14.77 MB）</span>
-                </a>
-                <a class="btn" href="https://github.com/systemsssx/atelier-3d-viewer" target="_blank" rel="noopener">查看源码与发行说明</a>
-                <a class="btn" href="https://github.com/systemsssx/atelier-3d-viewer/discussions" target="_blank" rel="noopener">参与讨论</a>
-              </div>
+      <div class="loupe-foot">
+        <div class="loupe-presets" id="loupePresets">
+          <button class="preset-btn" type="button" data-pos="100">全实体</button>
+          <button class="preset-btn is-active" type="button" data-pos="39">对半揭开</button>
+          <button class="preset-btn" type="button" data-pos="0">全透叠网格</button>
+        </div>
+        <span class="loupe-hint">左右拖动中线，亲手揭开同一视角下的内部三角布线与孔道壁厚</span>
+      </div>
+    </section>
 
-              <div class="hero-stage">
-                <div class="hero-shot-wrap" id="heroShotWrap" data-lb-index="0">
-                  <img id="heroShotImg" src="screenshots/01-gear-vellum.png" alt="观物 3D 默认齿轮样件实景" />
-                  <span class="shot-hint">点击查看大图</span>
-                </div>
-                <div class="hero-tabs">
-                  <div class="hero-tab-group" id="heroTabGroup">
-                    <button class="pill-btn is-active" type="button" data-idx="0">默认齿轮</button>
-                    <button class="pill-btn" type="button" data-idx="1">青铜贴图 OBJ</button>
-                    <button class="pill-btn" type="button" data-idx="2">透明叠网格</button>
-                    <button class="pill-btn" type="button" data-idx="3">暗房剖切</button>
-                    <button class="pill-btn" type="button" data-idx="4">陶土晶体</button>
-                  </div>
-                  <span class="hero-cap" id="heroCap">首次打开即展示内置法兰齿轮与几何读数</span>
-                </div>
-              </div>
-            </section>
+    <!-- 居中展签散文 -->
+    <div class="diamond-sep" aria-hidden="true">◇</div>
+    <section class="wall-essay" id="sec-essay">
+      <div class="wall-kicker">EXHIBITION NOTE · I</div>
+      <h2 class="wall-title">只想看一眼，不必等整套软件启动</h2>
+      <p>刚导出的模型文件躺在桌面上，只是想转两圈看看倒角有没有破面。双击它，重型建模软件还在慢吞吞读启动插件；换系统自带的查看器，窗口倒是弹出来了，配套的材质贴图却没挂上，零件灰蒙蒙躺倒在地上。</p>
+      <p>遇上三维扫描导出的致密网格更磨人。顺手点一下线框想检查布线，画面先卡住几秒，接着干脆失去响应；好不容易关掉窗口，进程还留在后台占着锁，再双击下一个文件毫无动静。</p>
+      <p>LogoView · III（观物 3D）就是照着这几件日常别扭的事写出来的。它不掺杂建模编辑功能，也不打算再塞进一整套浏览器内核，只在你双击文件时，把模型按原本的样子摆到桌面上。</p>
+      <div class="wall-quote">一件顺手的看图工具，本就不该让人在点开文件之前先犹豫三秒。</div>
+    </section>
 
-            <!-- I. 开篇散文 -->
-            <section class="chapter" id="sec-1">
-              <div class="chapter-head">
-                <span class="chapter-roman">I</span>
-                <h2 class="chapter-title">只想看一眼，不必等整套软件启动</h2>
-              </div>
-              <div class="prose-stack">
-                <p>刚导出的模型文件躺在桌面上，只是想转两圈看看倒角有没有破面。双击它，重型建模软件还在慢吞吞读启动插件；换系统自带的查看器，窗口倒是弹出来了，配套的材质贴图却没挂上，零件灰蒙蒙躺倒在地上。</p>
-                <p>遇上三维扫描导出的致密网格更磨人。顺手点一下线框想检查布线，画面先卡住几秒，接着干脆失去响应；好不容易关掉窗口，进程还留在后台占着锁，再双击下一个文件毫无动静。</p>
-                <p>观物 3D 就是照着这几件日常别扭的事写出来的。它不掺杂建模编辑功能，也不打算再塞进一整套浏览器内核，只在你双击文件时，把模型按原本的样子摆到桌面上。</p>
-              </div>
-              <div class="positioning-plate">
-                <div class="positioning-kicker">项目定位</div>
-                <div class="positioning-text">Windows 本地轻量三维模型查看器。</div>
-              </div>
-            </section>
-
-            <!-- II. 渲染分层与兜底 -->
-            <section class="chapter" id="sec-2">
-              <div class="chapter-head">
-                <span class="chapter-roman">II</span>
-                <h2 class="chapter-title">透明和网格，可以叠在一起看</h2>
-              </div>
-
-              <div class="fig-head">
-                <span class="fig-title">图 1 · 同一副网格的四层叠画与无显卡旁路</span>
-                <span class="fig-tag">FIG 01 · RENDER STACK</span>
-              </div>
-              <div class="figure-box">
-                <svg viewBox="0 0 680 248" xmlns="http://www.w3.org/2000/svg">
-                  <g font-family="'Cormorant Garamond', 'Noto Serif SC', Georgia, serif">
-                    <!-- 左栏：原始缓冲几何 -->
-                    <rect x="14" y="54" width="128" height="136" rx="5" fill="var(--svg-card)" stroke="var(--line)" stroke-width="1.2"/>
-                    <text x="78" y="80" text-anchor="middle" font-size="13" font-weight="660" fill="var(--ink)">原始顶点缓冲</text>
-                    <line x1="30" y1="90" x2="126" y2="90" stroke="var(--line-soft)" stroke-width="1"/>
-                    <!-- 极简等轴六面体线框 -->
-                    <polygon points="78,104 108,120 108,154 78,170 48,154 48,120" fill="var(--svg-tint)" stroke="var(--ink)" stroke-width="1.3"/>
-                    <polyline points="48,120 78,136 108,120" fill="none" stroke="var(--ink)" stroke-width="1.1"/>
-                    <line x1="78" y1="136" x2="78" y2="170" stroke="var(--ink)" stroke-width="1.1"/>
-                    <text x="78" y="210" text-anchor="middle" font-size="11.2" fill="var(--ink-muted)">只读坐标 · 导出零污染</text>
-
-                    <!-- 主分支箭头 -->
-                    <line x1="142" y1="106" x2="184" y2="106" stroke="var(--ink)" stroke-width="1.3"/>
-                    <polygon points="182,102 190,106 182,110" fill="var(--ink)"/>
-
-                    <!-- 中央：WebGL2 分层叠画剖面 -->
-                    <rect x="192" y="14" width="302" height="168" rx="5" fill="var(--svg-card)" stroke="var(--ink)" stroke-width="1.3"/>
-                    <text x="208" y="36" font-size="12.5" font-weight="680" fill="var(--ink)">WebGL2 独立叠加层</text>
-                    <text x="480" y="36" text-anchor="end" font-size="10.8" fill="var(--ink-soft)">renderOrder 0 → 3</text>
-
-                    <!-- 层 0 -->
-                    <rect x="206" y="48" width="274" height="26" rx="4" fill="var(--svg-bg)" stroke="var(--line)" stroke-width="1"/>
-                    <text x="218" y="65" font-size="11.6" font-weight="650" fill="var(--ink)">0 · 实体层</text>
-                    <text x="468" y="65" text-anchor="end" font-size="10.8" fill="var(--ink-muted)">不透明物理材质 / 原贴图</text>
-
-                    <!-- 层 1 & 2 双通道透明 -->
-                    <rect x="206" y="80" width="274" height="48" rx="4" fill="var(--svg-tint)" stroke="var(--accent-aux)" stroke-width="1.1" stroke-dasharray="4 3"/>
-                    <text x="218" y="99" font-size="11.6" font-weight="660" fill="var(--ink)">1 · 背面半透（0.58×）→ 2 · 正面半透</text>
-                    <text x="218" y="118" font-size="10.8" fill="var(--ink-muted)">关闭 depthWrite 配合多边形偏移，看穿内壁不闪面</text>
-
-                    <!-- 层 3 共享索引线框 -->
-                    <rect x="206" y="134" width="274" height="36" rx="4" fill="var(--svg-fill-dark)"/>
-                    <text x="218" y="156" font-size="11.6" font-weight="650" fill="var(--svg-ink-on-dark)">3 · 共享坐标线框索引</text>
-                    <text x="468" y="156" text-anchor="end" font-size="10.6" fill="var(--svg-ink-on-dark)">致密网格跳过边去重</text>
-
-                    <!-- 右侧：实时检视叠加 -->
-                    <line x1="494" y1="98" x2="526" y2="98" stroke="var(--ink)" stroke-width="1.3"/>
-                    <polygon points="524,94 532,98 524,102" fill="var(--ink)"/>
-                    <rect x="534" y="44" width="132" height="108" rx="5" fill="var(--svg-card)" stroke="var(--line)" stroke-width="1.2"/>
-                    <text x="600" y="68" text-anchor="middle" font-size="12.4" font-weight="660" fill="var(--ink)">检视工具层</text>
-                    <line x1="548" y1="78" x2="652" y2="78" stroke="var(--line-soft)" stroke-width="1"/>
-                    <text x="600" y="99" text-anchor="middle" font-size="11.2" fill="var(--ink-body)">局部剖切平面</text>
-                    <text x="600" y="119" text-anchor="middle" font-size="11.2" fill="var(--ink-body)">表面两点测距</text>
-                    <text x="600" y="139" text-anchor="middle" font-size="11.2" fill="var(--ink-body)">体积与流形校验</text>
-
-                    <!-- 底部降级旁路 -->
-                    <path d="M142,158 H164 V212 H184" fill="none" stroke="var(--accent-soft)" stroke-width="1.2" stroke-dasharray="4 3"/>
-                    <polygon points="182,208 190,212 182,216" fill="var(--accent-soft)"/>
-                    <rect x="192" y="192" width="474" height="42" rx="5" fill="var(--svg-card)" stroke="var(--line)" stroke-width="1.1" stroke-dasharray="5 3"/>
-                    <text x="208" y="217" font-size="12" font-weight="660" fill="var(--ink)">无 WebGL2 旁路：Canvas 2D 软件投影引擎</text>
-                    <text x="652" y="217" text-anchor="end" font-size="11" fill="var(--ink-muted)">旋转、剖切、测距与读数继续可用</text>
-                  </g>
-                </svg>
-                <div class="fig-caption">所有辅助层挂在独立分组上，不改原始顶点坐标；导出 STL、OBJ 或 GLB 时自动隐去辅助壳层</div>
-              </div>
-
-              <div class="entry-grid">
-                <div class="entry-cell">
-                  <div class="entry-head"><span class="entry-seal">01</span><h3 class="entry-title">前后两道画透零件</h3></div>
-                  <p class="entry-body">透明和线框在不少查看器里是互斥按钮，开了一个就丢了另一个。这里把透明拆成背面与正面两道无深度写入的材质，再叠上独立线框层，内部孔道和壁厚一眼看得真切。</p>
-                </div>
-                <div class="entry-cell">
-                  <div class="entry-head"><span class="entry-seal">02</span><h3 class="entry-title">致密网格不再爆栈</h3></div>
-                  <p class="entry-body">常规线框会对每条边建哈希去重，遇到百万级三角面的扫描模型往往直接卡死。超过八万面后，引擎自动跳过边去重，直接拿原始顶点缓冲拼出线框索引，点开就能流畅旋转。</p>
-                </div>
-                <div class="entry-cell">
-                  <div class="entry-head"><span class="entry-seal">03</span><h3 class="entry-title">没显卡也不黑屏</h3></div>
-                  <p class="entry-body">远程桌面、老工控机或权限受限的环境常会拒绝创建 WebGL2 上下文。初始化一旦失败，程序静默切进纯 2D 软件投影引擎，照样能转模型、切剖面和量距离。</p>
-                </div>
-                <div class="entry-cell">
-                  <div class="entry-head"><span class="entry-seal">04</span><h3 class="entry-title">测距跟着剖切走</h3></div>
-                  <p class="entry-body">打开剖切面想量腔体里头的间距，射线拾取会自动忽略已经被切掉的前半截表面，直接落到露出来的内壁上，给出直线距以及三轴差值。</p>
-                </div>
-              </div>
-            </section>
-
-            <!-- III. 本地外壳与流转工位 -->
-            <section class="chapter" id="sec-3">
-              <div class="chapter-head">
-                <span class="chapter-roman">III</span>
-                <h2 class="chapter-title">换掉笨重外壳，也不锁你的文件</h2>
-              </div>
-
-              <div class="fig-head">
-                <span class="fig-title">图 2 · 从双击文件到画面出图的本地链路</span>
-                <span class="fig-tag">FIG 02 · NATIVE HOST</span>
-              </div>
-              <div class="figure-box">
-                <svg viewBox="0 0 680 128" xmlns="http://www.w3.org/2000/svg">
-                  <g font-family="'Cormorant Garamond', 'Noto Serif SC', Georgia, serif">
-                    <line x1="20" y1="54" x2="660" y2="54" stroke="var(--line)" stroke-width="1.2"/>
-
-                    <rect x="16" y="28" width="128" height="52" rx="5" fill="var(--svg-card)" stroke="var(--line)" stroke-width="1.2"/>
-                    <text x="80" y="50" text-anchor="middle" font-size="12.2" font-weight="660" fill="var(--ink)">双击或右键打开</text>
-                    <text x="80" y="68" text-anchor="middle" font-size="10.6" fill="var(--ink-muted)">9 种格式系统注册</text>
-
-                    <polygon points="164,50 172,54 164,58" fill="var(--ink)"/>
-                    <rect x="176" y="28" width="144" height="52" rx="5" fill="var(--svg-card)" stroke="var(--ink)" stroke-width="1.2"/>
-                    <text x="248" y="50" text-anchor="middle" font-size="12.2" font-weight="660" fill="var(--ink)">单实例双向管道</text>
-                    <text x="248" y="68" text-anchor="middle" font-size="10.6" fill="var(--ink-muted)">旧进程失联自动接管</text>
-
-                    <polygon points="340,50 348,54 340,58" fill="var(--ink)"/>
-                    <rect x="352" y="28" width="150" height="52" rx="5" fill="var(--svg-fill-dark)"/>
-                    <text x="427" y="50" text-anchor="middle" font-size="12.2" font-weight="660" fill="var(--svg-ink-on-dark)">本地回环不锁盘读取</text>
-                    <text x="427" y="68" text-anchor="middle" font-size="10.6" fill="var(--svg-ink-on-dark)">同目录与子目录找贴图</text>
-
-                    <polygon points="522,50 530,54 522,58" fill="var(--ink)"/>
-                    <rect x="534" y="28" width="130" height="52" rx="5" fill="var(--svg-card)" stroke="var(--line)" stroke-width="1.2"/>
-                    <text x="599" y="50" text-anchor="middle" font-size="12.2" font-weight="660" fill="var(--ink)">原生 WebView2</text>
-                    <text x="599" y="68" text-anchor="middle" font-size="10.6" fill="var(--ink-muted)">缓存定向 LocalAppData</text>
-
-                    <text x="248" y="106" text-anchor="middle" font-size="10.8" fill="var(--ink-soft)">关窗即退出 · 不拖死线程</text>
-                    <text x="427" y="106" text-anchor="middle" font-size="10.8" fill="var(--ink-soft)">编码自动兼容 UTF-8 与 GB18030</text>
-                    <text x="599" y="106" text-anchor="middle" font-size="10.8" fill="var(--ink-soft)">日志落盘 app.log 自动滚动</text>
-                  </g>
-                </svg>
-                <div class="fig-caption">以 .NET 8 借系统自带 WebView2，安装包从 88 MB 降到 14.77 MB，装进只读系统目录也不白屏</div>
-              </div>
-
-              <p style="font-size:14.4px;color:var(--ink-muted);margin-bottom:6px;">点选下方环节，对照查看不同格式与检视状态下的实际画面：</p>
-              <div class="workflow-wrap">
-                <div class="wf-steps" id="wfSteps">
-                  <button class="wf-btn is-active" type="button" data-step="0">
-                    <div class="wf-step-num">STEP 01</div>
-                    <div class="wf-step-title">打开即读规格</div>
-                    <div class="wf-step-desc">自动识别 Z 轴或 Y 轴朝上，落盘中心对齐，右侧列出包围盒、表面积与闭合法向体积。</div>
-                  </button>
-                  <button class="wf-btn" type="button" data-step="1">
-                    <div class="wf-step-num">STEP 02</div>
-                    <div class="wf-step-title">贴图自动归位</div>
-                    <div class="wf-step-desc">解析 OBJ 时顺着同目录及常见纹理子目录自动挂载 MTL 与图片，中文路径不乱码。</div>
-                  </button>
-                  <button class="wf-btn" type="button" data-step="2">
-                    <div class="wf-step-num">STEP 03</div>
-                    <div class="wf-step-title">切开或透视内部</div>
-                    <div class="wf-step-desc">透明层与三角网格可以同开，拉动剖切面直接观察内腔与装配壁厚。</div>
-                  </button>
-                  <button class="wf-btn" type="button" data-step="3">
-                    <div class="wf-step-num">STEP 04</div>
-                    <div class="wf-step-title">翻看同夹与换格式</div>
-                    <div class="wf-step-desc">按方向键像看照片一样翻遍整个文件夹里的模型，需要时直接转存 STL、OBJ、GLB 或截图。</div>
-                  </button>
-                </div>
-                <div class="wf-panel">
-                  <div class="wf-img-box" id="wfImgBox" data-lb-index="0">
-                    <img id="wfImg" src="screenshots/01-gear-vellum.png" alt="流程对应界面" />
-                  </div>
-                  <div class="wf-io">
-                    <div><strong>当前动作：</strong><span id="wfIn">双击本地模型或拖进窗口</span></div>
-                    <div><strong>画面反馈：</strong><span id="wfOut">首屏居中成图，右侧列出体积与流形校验</span></div>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <!-- IV. 界面实景 -->
-            <section class="chapter" id="sec-4">
-              <div class="chapter-head">
-                <span class="chapter-roman">IV</span>
-                <h2 class="chapter-title">界面实景</h2>
-              </div>
-              <div class="gallery-grid" id="galleryGrid">
-                <figure class="gal-card" data-lb-index="0">
-                  <img src="screenshots/01-gear-vellum.png" alt="默认精密齿轮 STL（羊皮主题）" loading="lazy" />
-                  <figcaption class="gal-meta"><span class="gal-title">默认法兰齿轮</span><span class="gal-sub">羊皮皮肤 · STL</span></figcaption>
-                </figure>
-                <figure class="gal-card" data-lb-index="1">
-                  <img src="screenshots/02-chalice-mtl.png" alt="青铜贴图圣杯 OBJ" loading="lazy" />
-                  <figcaption class="gal-meta"><span class="gal-title">自动挂载 MTL 贴图</span><span class="gal-sub">OBJ · 外部材质</span></figcaption>
-                </figure>
-                <figure class="gal-card" data-lb-index="2">
-                  <img src="screenshots/03-transparent-wire.png" alt="透明视图叠加三角网格" loading="lazy" />
-                  <figcaption class="gal-meta"><span class="gal-title">透明叠三角网格</span><span class="gal-sub">双通道无闪面</span></figcaption>
-                </figure>
-                <figure class="gal-card" data-lb-index="3">
-                  <img src="screenshots/04-section-dark.png" alt="暗房主题与实时剖切面" loading="lazy" />
-                  <figcaption class="gal-meta"><span class="gal-title">实时剖切面</span><span class="gal-sub">暗房皮肤 · U11</span></figcaption>
-                </figure>
-              </div>
-            </section>
-
-            <!-- V. 获取与边界 -->
-            <section class="chapter" id="sec-5">
-              <div class="chapter-head">
-                <span class="chapter-roman">V</span>
-                <h2 class="chapter-title">获取与使用边界</h2>
-              </div>
-
-              <div class="dl-grid">
-                <div class="dl-card">
-                  <div class="dl-title">标准安装版（推荐）</div>
-                  <div class="dl-desc">写入 9 种三维格式文件关联与资源管理器右键菜单，覆盖安装自动更新旧版，约 <span class="inline-code">14.77 MB</span>。</div>
-                  <a class="btn btn-primary" href="https://github.com/systemsssx/atelier-3d-viewer/releases/download/v1.0.0/Atelier3D-Setup-1.0.0-x64.exe" target="_blank" rel="noopener">下载 Atelier3D-Setup-1.0.0-x64.exe</a>
-                  <div class="hash-bar">
-                    <span class="hash-text">SHA256: AEAEE0A6199B213AC4E844746990A309A75A7BDC601CB034957656986137E3D8</span>
-                    <button class="copy-btn" type="button" data-copy="AEAEE0A6199B213AC4E844746990A309A75A7BDC601CB034957656986137E3D8">复制</button>
-                  </div>
-                </div>
-                <div class="dl-card">
-                  <div class="dl-title">免安装绿色便携包</div>
-                  <div class="dl-desc">解压到任意普通可写目录直接双击 <span class="inline-code">Atelier3D.exe</span>，不写系统注册表，约 <span class="inline-code">19.88 MB</span>。</div>
-                  <a class="btn" href="https://github.com/systemsssx/atelier-3d-viewer/releases/download/v1.0.0/Atelier3D-Portable-1.0.0-x64.zip" target="_blank" rel="noopener">下载 Atelier3D-Portable-1.0.0-x64.zip</a>
-                  <div class="hash-bar">
-                    <span class="hash-text">SHA256: DDEE32FB8E795460EB64ECA68E1C4A3CDB46226B44C30F0478DB3F82DFBA19BE</span>
-                    <button class="copy-btn" type="button" data-copy="DDEE32FB8E795460EB64ECA68E1C4A3CDB46226B44C30F0478DB3F82DFBA19BE">复制</button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="boundary-box">
-                <ul class="boundary-list">
-                  <li><strong>纯本地离线：</strong>所有模型解析、体积统计与格式导出均在本地完成，不联网上传文件。</li>
-                  <li><strong>能力边界：</strong>专注于看图、测量与格式转换，不包含网格雕刻或参数建模编辑。</li>
-                  <li><strong>排错日志：</strong>运行记录写入 <span class="inline-code">%LOCALAPPDATA%\Atelier3D\logs\app.log</span>，单文件超过 5 MB 自动轮转。</li>
-                  <li><strong>从源码构建：</strong>安装 .NET 8 SDK 后执行 <span class="inline-code">dotnet publish host\Atelier3D.csproj -c Release -r win-x64</span>。</li>
-                </ul>
-              </div>
-
-              <div class="epigraph">一件顺手的看图工具，本就不该让人在点开文件之前先犹豫三秒。</div>
-
-              <footer class="doc-footer">
-                <span>ATELIER 3D · v1.0.0</span>
-                <span>.NET 8 · WebView2 · Three.js · All rights reserved</span>
-              </footer>
-            </section>
-          </main>
+    <!-- 九格式瑞士标本矩阵 -->
+    <section class="gal-sec" id="sec-formats">
+      <div class="gal-sec-head">
+        <h2>九种三维格式标本矩阵</h2>
+        <span>SPECIMEN GRID · 9 FORMATS + EXPORT</span>
+      </div>
+      <div class="specimen-grid">
+        <div class="spec-item">
+          <div class="spec-ext">STL</div>
+          <div class="spec-role">ASCII / Binary · 3D 打印与机械件</div>
+          <div class="spec-desc">自动统计包围盒、表面积与闭合流形体积；超过八万面切换共享顶点线框索引，百万面扫描件不爆栈。</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-ext">OBJ + MTL</div>
+          <div class="spec-role">多材质与外部纹理贴图</div>
+          <div class="spec-desc">四级路径寻址自动扫描同目录及常见纹理子目录，挂齐 <span class="inline-code">.mtl</span> 与图片，兼容 UTF-8 与 GB18030 中文名。</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-ext">GLB / GLTF</div>
+          <div class="spec-role">现代 PBR 交换与内置骨骼动画</div>
+          <div class="spec-desc">离线内置 Draco 几何解码器，无需联网即可还原压缩模型并直接播放自带动画轨道。</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-ext">3MF</div>
+          <div class="spec-role">新一代增材制造装配包</div>
+          <div class="spec-desc">直接解包多层网格部件与材质信息，一键切换 Z 轴 / Y 轴朝上并居中落盘对齐。</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-ext">PLY</div>
+          <div class="spec-role">三维扫描与顶点色点云网格</div>
+          <div class="spec-desc">保留原始顶点色渲染，支持陶土、羊皮、暗房三档护眼背景反差检视。</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-ext">FBX / DAE / OFF</div>
+          <div class="spec-role">动画资产、Collada 与学术多面体</div>
+          <div class="spec-desc">覆盖常见数字内容交换与几何论文格式，同目录直接按 <span class="inline-code">← / →</span> 像翻照片一样连看。</div>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- 灯箱 -->
+    <!-- 构造图版与双栏手记 -->
+    <section class="gal-sec" id="sec-arch">
+      <div class="gal-sec-head">
+        <h2>四层叠画、无显卡旁路与不锁盘外壳</h2>
+        <span>OPTICAL STACK &amp; NATIVE .NET 8 HOST</span>
+      </div>
+
+      <div class="mono-svg-box">
+        <svg viewBox="0 0 740 238" xmlns="http://www.w3.org/2000/svg">
+          <g font-family="'Cormorant Garamond', 'Noto Serif SC', Georgia, serif">
+            <rect x="12" y="46" width="136" height="132" rx="5" fill="var(--svg-card)" stroke="var(--rule)" stroke-width="1.2"/>
+            <text x="80" y="72" text-anchor="middle" font-size="13" font-weight="660" fill="var(--ink-main)">原始顶点缓冲</text>
+            <line x1="28" y1="82" x2="132" y2="82" stroke="var(--rule-soft)" stroke-width="1"/>
+            <polygon points="80,96 112,113 112,147 80,164 48,147 48,113" fill="var(--svg-tint)" stroke="var(--ink-main)" stroke-width="1.3"/>
+            <polyline points="48,113 80,130 112,113" fill="none" stroke="var(--ink-main)" stroke-width="1.1"/>
+            <line x1="80" y1="130" x2="80" y2="164" stroke="var(--ink-main)" stroke-width="1.1"/>
+            <text x="80" y="200" text-anchor="middle" font-size="11" fill="var(--ink-muted)">只读坐标 · 导出零污染</text>
+
+            <line x1="148" y1="100" x2="192" y2="100" stroke="var(--ink-main)" stroke-width="1.2"/>
+            <polygon points="190,96 198,100 190,104" fill="var(--ink-main)"/>
+
+            <rect x="200" y="10" width="332" height="166" rx="5" fill="var(--svg-card)" stroke="var(--ink-main)" stroke-width="1.2"/>
+            <text x="216" y="32" font-size="12.5" font-weight="680" fill="var(--ink-main)">WebGL2 独立叠加层</text>
+            <text x="518" y="32" text-anchor="end" font-size="10.8" fill="var(--ink-faint)">renderOrder 0 → 3</text>
+
+            <rect x="214" y="44" width="304" height="26" rx="4" fill="var(--svg-bg)" stroke="var(--rule)" stroke-width="1"/>
+            <text x="226" y="61" font-size="11.6" font-weight="650" fill="var(--ink-main)">0 · 实体层</text>
+            <text x="506" y="61" text-anchor="end" font-size="10.8" fill="var(--ink-muted)">不透明物理材质 / 原贴图</text>
+
+            <rect x="214" y="76" width="304" height="46" rx="4" fill="var(--svg-tint)" stroke="var(--accent-aux)" stroke-width="1.1" stroke-dasharray="4 3"/>
+            <text x="226" y="95" font-size="11.6" font-weight="660" fill="var(--ink-main)">1 · 背面半透（0.58×）→ 2 · 正面半透</text>
+            <text x="226" y="113" font-size="10.6" fill="var(--ink-muted)">关闭 depthWrite 配合多边形偏移，透视内壁不闪面</text>
+
+            <rect x="214" y="128" width="304" height="36" rx="4" fill="var(--svg-fill-dark)"/>
+            <text x="226" y="150" font-size="11.6" font-weight="650" fill="var(--svg-ink-on-dark)">3 · 共享坐标线框索引</text>
+            <text x="506" y="150" text-anchor="end" font-size="10.6" fill="var(--svg-ink-on-dark)">致密网格跳过边去重</text>
+
+            <line x1="532" y1="93" x2="564" y2="93" stroke="var(--ink-main)" stroke-width="1.2"/>
+            <polygon points="562,89 570,93 562,97" fill="var(--ink-main)"/>
+
+            <rect x="572" y="38" width="156" height="110" rx="5" fill="var(--svg-card)" stroke="var(--rule)" stroke-width="1.2"/>
+            <text x="650" y="62" text-anchor="middle" font-size="12.4" font-weight="660" fill="var(--ink-main)">工程检视工具</text>
+            <line x1="588" y1="72" x2="712" y2="72" stroke="var(--rule-soft)" stroke-width="1"/>
+            <text x="650" y="94" text-anchor="middle" font-size="11.2" fill="var(--ink-body)">实时轴向剖切平面</text>
+            <text x="650" y="114" text-anchor="middle" font-size="11.2" fill="var(--ink-body)">切后内壁两点测距</text>
+            <text x="650" y="134" text-anchor="middle" font-size="11.2" fill="var(--ink-body)">流形体积与格式转存</text>
+
+            <path d="M148,150 H172 V206 H192" fill="none" stroke="var(--accent-aux)" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <polygon points="190,202 198,206 190,210" fill="var(--accent-aux)"/>
+            <rect x="200" y="186" width="528" height="40" rx="5" fill="var(--svg-card)" stroke="var(--rule)" stroke-width="1.1" stroke-dasharray="5 3"/>
+            <text x="216" y="210" font-size="11.8" font-weight="660" fill="var(--ink-main)">无 WebGL2 旁路：Canvas 2D 软件投影引擎</text>
+            <text x="714" y="210" text-anchor="end" font-size="10.8" fill="var(--ink-muted)">无显卡环境下旋转、剖切与测距照常可用</text>
+          </g>
+        </svg>
+        <div class="mono-cap">图 III-A · 同副网格四层独立叠画，导出 STL / OBJ / GLB 时自动剥离辅助层，零污染原始坐标</div>
+      </div>
+
+      <div class="two-col-notes">
+        <div class="note-entry">
+          <h3>.NET 8 原生外壳，安装包瘦身至 14.77 MB</h3>
+          <p>直接复用 Windows 系统自带的 Edge WebView2 运行时，不再随包塞进近百兆的 Electron 浏览器副本；WebView2 缓存强制定向至 <span class="inline-code">%LOCALAPPDATA%\LogoView</span>，装进只读 <span class="inline-code">Program Files</span> 也不白屏。</p>
+        </div>
+        <div class="note-entry">
+          <h3>流式不锁文件句柄，重导随时刷新</h3>
+          <p>内置 Kestrel 本地回环服务以共享读模式读取磁盘模型，绝不霸占文件锁。在 <span class="inline-code">LogoCAD · I</span> 或其它软件里改完参数重新覆盖导出，这边不报错、随时刷新看新件。</p>
+        </div>
+        <div class="note-entry">
+          <h3>测距自动避开已被剖切的前半截</h3>
+          <p>打开剖切面观察箱体或腔体内部时，两点测距射线会自动过滤掉已被裁切的遮挡面，精准落到露出来的内壁上，同步给出空间直线距与三轴差值。</p>
+        </div>
+        <div class="note-entry">
+          <h3>关窗秒退与单实例自愈接管</h3>
+          <p>窗口关闭时零同步阻塞直接退出；若罕见情况下旧进程失联占锁，新双击打开的实例通过双向命名管道探测超时后会自动清理旧进程并立刻拉起画面。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 美术馆展陈画廊 -->
+    <section class="gal-sec" id="sec-plates">
+      <div class="gal-sec-head">
+        <h2>展陈图版</h2>
+        <span>EXHIBITION PLATES · CLICK TO MAGNIFY</span>
+      </div>
+
+      <div class="exhibit-list">
+        <article class="exhibit-row">
+          <div class="exhibit-frame" data-lb-index="1">
+            <img src="screenshots/02-chalice-mtl.png" alt="LogoView · III 自动挂载青铜贴图圣杯 OBJ" loading="lazy" />
+          </div>
+          <div class="placard">
+            <div class="placard-num">PLATE 01 · MATERIAL DISCOVERY</div>
+            <h3>OBJ 外部贴图自动归位</h3>
+            <p>打开附带 <span class="inline-code">.mtl</span> 与纹理图的青铜圣杯模型时，后台自动沿同目录及常见纹理子目录寻址挂载，不再出现整件发白失贴图的尴尬。</p>
+            <div class="placard-meta">02_astrolabe_chalice.obj · 2,176 Faces · Vellum</div>
+          </div>
+        </article>
+
+        <article class="exhibit-row is-rev">
+          <div class="placard">
+            <div class="placard-num">PLATE 02 · SECTION &amp; DARKROOM</div>
+            <h3>暗房主题与实时轴向剖切</h3>
+            <p>切到徕卡暗房石墨主题并拉动轴向剖切面，内部台阶、孔壁和实体截面清晰利落，适合长时间暗室检视高光件。</p>
+            <div class="placard-meta">01_precision_flange_gear.stl · Y-Clip Active · U11 Darkroom</div>
+          </div>
+          <div class="exhibit-frame" data-lb-index="3">
+            <img src="screenshots/04-section-dark.png" alt="LogoView · III 暗房主题与实时剖切面" loading="lazy" />
+          </div>
+        </article>
+
+        <article class="exhibit-row">
+          <div class="exhibit-frame" data-lb-index="4">
+            <img src="screenshots/05-terracotta-crystal.png" alt="LogoView · III 陶土主题与 PLY 晶体样件" loading="lazy" />
+          </div>
+          <div class="placard">
+            <div class="placard-num">PLATE 03 · VERTEX COLOR &amp; TERRACOTTA</div>
+            <h3>陶土皮肤与 PLY 扫描样件</h3>
+            <p>支持直接读取带顶点色的 PLY 几何文件，顶栏一键在羊皮、陶土、暗房三档低饱和护眼皮肤间即时切换。</p>
+            <div class="placard-meta">03_scanned_crystal.ply · Vertex Color · U05 Terracotta</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 双版本展签取用栏 -->
+    <section class="gal-sec" id="sec-get">
+      <div class="gal-sec-head">
+        <h2>获取与使用边界</h2>
+        <span>COLOPHON · v1.1.0 · WINDOWS 10 / 11 X64</span>
+      </div>
+
+      <div class="edition-grid">
+        <div class="edition-card">
+          <div>
+            <div class="ed-kicker">EDITION A · RECOMMENDED</div>
+            <div class="ed-title">标准安装版（14.77 MB）</div>
+            <p class="ed-desc" style="margin-top:8px;">安装至 <span class="inline-code">Program Files\LogoView</span>，写入 9 种三维格式文件关联与资源管理器右键菜单「使用 LogoView · III 预览模型」，覆盖安装自动更新旧版。</p>
+          </div>
+          <div>
+            <a class="btn btn-primary" href="https://github.com/systemsssx/logoview/releases/download/v1.1.0/LogoView-Setup-1.1.0-x64.exe" target="_blank" rel="noopener">下载 LogoView-Setup-1.1.0-x64.exe</a>
+            <div class="hash-bar" style="margin-top:12px;">
+              <span class="hash-text">SHA256: 13987E70EEFD3F6733B46CFDACEA5395BBFFF7074AFD41B4D2AC4FE466834F60</span>
+              <button class="copy-btn" type="button" data-copy="13987E70EEFD3F6733B46CFDACEA5395BBFFF7074AFD41B4D2AC4FE466834F60">复制</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="edition-card">
+          <div>
+            <div class="ed-kicker">EDITION B · ZERO REGISTRY</div>
+            <div class="ed-title">免安装绿色便携包（19.88 MB）</div>
+            <p class="ed-desc" style="margin-top:8px;">解压到任意普通可写目录（如 <span class="inline-code">D:\Tools\LogoView</span>）直接双击 <span class="inline-code">LogoView.exe</span>，不写系统注册表，随拷随走。</p>
+          </div>
+          <div>
+            <a class="btn" href="https://github.com/systemsssx/logoview/releases/download/v1.1.0/LogoView-Portable-1.1.0-x64.zip" target="_blank" rel="noopener">下载 LogoView-Portable-1.1.0-x64.zip</a>
+            <div class="hash-bar" style="margin-top:12px;">
+              <span class="hash-text">SHA256: 15478595527353B1544D591716E12FC2E4297C59B24B962C1844BEE2A1292E4C</span>
+              <button class="copy-btn" type="button" data-copy="15478595527353B1544D591716E12FC2E4297C59B24B962C1844BEE2A1292E4C">复制</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="colophon-notes">
+        <div><strong>纯本地离线：</strong>全部解析、体积统计与格式转出均在本地完成，不联网上传模型。</div>
+        <div><strong>功能边界：</strong>专职三维检视、剖切测量与格式转出，不包含网格雕刻或建模编辑。</div>
+        <div><strong>运行日志：</strong>自动落盘 <span class="inline-code">%LOCALAPPDATA%\LogoView\logs\app.log</span>（>5 MB 轮转）。</div>
+        <div><strong>源码构建：</strong>安装 .NET 8 SDK 后执行 <span class="inline-code">dotnet publish host\Atelier3D.csproj -c Release -r win-x64</span>。</div>
+      </div>
+
+      <footer class="gal-footer">
+        <span>LOGOVIEW · III（观物 3D）· v1.1.0 — .NET 8 · WebView2 · Three.js</span>
+        <div class="suite-links">
+          <span>Logo Suite：</span>
+          <a href="https://systemsssx.github.io/logocad/">I · LogoCAD</a>
+          <span>·</span>
+          <a href="https://systemsssx.github.io/logocut/">II · LogoCut</a>
+          <span>·</span>
+          <strong style="color:var(--ink-main);">III · LogoView</strong>
+        </div>
+      </footer>
+    </section>
+  </main>
+
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <div class="lb-inner">
       <img class="lb-img" id="lbImg" alt="" />
       <div class="lb-bar">
         <span id="lbCaption"></span>
         <div class="lb-btns">
-          <button class="lb-btn" id="lbPrev" type="button">上一张</button>
-          <button class="lb-btn" id="lbNext" type="button">下一张</button>
+          <button class="lb-btn" id="lbPrev" type="button">上一幅</button>
+          <button class="lb-btn" id="lbNext" type="button">下一幅</button>
           <button class="lb-btn" id="lbClose" type="button">关闭</button>
         </div>
       </div>
@@ -1227,62 +801,66 @@
 
   <script>
     const SHOTS = [
-      { src: 'screenshots/01-gear-vellum.png', title: '默认精密法兰齿轮（羊皮皮肤）', desc: '首次打开即展示内置法兰齿轮与几何读数' },
-      { src: 'screenshots/02-chalice-mtl.png', title: '青铜做旧贴图圣杯（OBJ + MTL）', desc: '自动沿同目录挂载 MTL 材质与青铜纹理' },
-      { src: 'screenshots/03-transparent-wire.png', title: '透明视图叠加三角网格', desc: '前后双通道透明与线框同时开启，看清内壁不闪面' },
-      { src: 'screenshots/04-section-dark.png', title: '实时剖切面（暗房皮肤 U11）', desc: '沿轴向切开模型观察内腔，配合暗房光学配色' },
-      { src: 'screenshots/05-terracotta-crystal.png', title: 'PLY 晶体样件（陶土皮肤 U05）', desc: '支持顶点色与陶土曜石暖灰界面切换' }
+      { src: 'screenshots/01-gear-vellum.png', title: '实体法兰齿轮（羊皮皮肤）' },
+      { src: 'screenshots/02-chalice-mtl.png', title: '青铜贴图圣杯（OBJ + MTL 自动寻址）' },
+      { src: 'screenshots/03-transparent-wire.png', title: '双通道透明叠加三角网格' },
+      { src: 'screenshots/04-section-dark.png', title: '实时轴向剖切（暗房 U11）' },
+      { src: 'screenshots/05-terracotta-crystal.png', title: 'PLY 晶体样件（陶土 U05）' }
     ];
 
-    const STEPS = [
-      { idx: 0, inp: '双击本地模型或拖进窗口', out: '首屏居中成图，右侧列出体积与流形校验' },
-      { idx: 1, inp: '打开带外部材质的 OBJ 文件', out: '自动匹配同目录 MTL 与纹理图，免手动重连' },
-      { idx: 2, inp: '同开透明视图、三角网格或剖切面', out: '透视内部孔道厚度，测距自动落到切开后的内壁' },
-      { idx: 4, inp: '按左右方向键或展开格式转换抽屉', out: '同夹模型顺次翻看，按需另存 STL / OBJ / GLB / PNG' }
-    ];
-
-    // 皮肤切换
+    // 换肤
     const skinBtns = document.querySelectorAll('[data-skin-target]');
     function applySkin(skin) {
       document.documentElement.setAttribute('data-skin', skin);
       skinBtns.forEach(b => b.classList.toggle('is-active', b.dataset.skinTarget === skin));
-      try { localStorage.setItem('atelier3d_blog_skin', skin); } catch {}
+      try { localStorage.setItem('logoview_gal_skin', skin); } catch {}
     }
     skinBtns.forEach(b => b.addEventListener('click', () => applySkin(b.dataset.skinTarget)));
     try {
-      const saved = localStorage.getItem('atelier3d_blog_skin');
-      if (saved && ['silver', 'darkroom', 'vellum'].includes(saved)) applySkin(saved);
+      const saved = localStorage.getItem('logoview_gal_skin');
+      if (saved && ['silver', 'vellum', 'darkroom'].includes(saved)) applySkin(saved);
     } catch {}
 
-    // Hero 切图
-    const heroImg = document.getElementById('heroShotImg');
-    const heroWrap = document.getElementById('heroShotWrap');
-    const heroCap = document.getElementById('heroCap');
-    document.querySelectorAll('#heroTabGroup .pill-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.idx);
-        document.querySelectorAll('#heroTabGroup .pill-btn').forEach(b => b.classList.toggle('is-active', b === btn));
-        heroImg.src = SHOTS[idx].src;
-        heroWrap.dataset.lbIndex = String(idx);
-        heroCap.textContent = SHOTS[idx].desc;
-      });
-    });
+    // 交互式光学对比滑帘
+    const loupeStage = document.getElementById('loupeStage');
+    const loupeOverlay = document.getElementById('loupeOverlay');
+    const loupeLine = document.getElementById('loupeLine');
+    const loupeKnob = document.getElementById('loupeKnob');
+    const presetBtns = [...document.querySelectorAll('#loupePresets .preset-btn')];
+    let dragging = false;
 
-    // 交互工位切换
-    const wfImg = document.getElementById('wfImg');
-    const wfBox = document.getElementById('wfImgBox');
-    const wfIn = document.getElementById('wfIn');
-    const wfOut = document.getElementById('wfOut');
-    document.querySelectorAll('#wfSteps .wf-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const s = STEPS[Number(btn.dataset.step)];
-        document.querySelectorAll('#wfSteps .wf-btn').forEach(b => b.classList.toggle('is-active', b === btn));
-        wfImg.src = SHOTS[s.idx].src;
-        wfBox.dataset.lbIndex = String(s.idx);
-        wfIn.textContent = s.inp;
-        wfOut.textContent = s.out;
-      });
+    function setLoupe(pct) {
+      const clamped = Math.max(0, Math.min(100, pct));
+      loupeOverlay.style.clipPath = `inset(0 0 0 ${clamped}%)`;
+      loupeLine.style.left = `${clamped}%`;
+      loupeKnob.style.left = `${clamped}%`;
+      presetBtns.forEach(b => b.classList.toggle('is-active', Math.abs(Number(b.dataset.pos) - clamped) < 2));
+    }
+    function updateFromClientX(clientX) {
+      const rect = loupeStage.getBoundingClientRect();
+      setLoupe(((clientX - rect.left) / rect.width) * 100);
+    }
+    loupeStage.addEventListener('pointerdown', e => {
+      dragging = true;
+      loupeStage.setPointerCapture(e.pointerId);
+      updateFromClientX(e.clientX);
     });
+    loupeStage.addEventListener('pointermove', e => {
+      if (dragging) updateFromClientX(e.clientX);
+    });
+    loupeStage.addEventListener('pointerup', () => { dragging = false; });
+    loupeStage.addEventListener('pointercancel', () => { dragging = false; });
+    presetBtns.forEach(b => b.addEventListener('click', () => setLoupe(Number(b.dataset.pos))));
+    setLoupe(39);
+
+    // 顶栏锚点高亮
+    const anchors = [...document.querySelectorAll('.gal-anchors a')];
+    const secs = anchors.map(a => document.querySelector(a.getAttribute('href')));
+    window.addEventListener('scroll', () => {
+      let idx = 0;
+      secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= 130) idx = i; });
+      anchors.forEach((a, i) => a.classList.toggle('is-active', i === idx));
+    }, { passive: true });
 
     // 灯箱
     const lb = document.getElementById('lightbox');
@@ -1293,14 +871,11 @@
       curLb = (idx + SHOTS.length) % SHOTS.length;
       lbImg.src = SHOTS[curLb].src;
       lbImg.alt = SHOTS[curLb].title;
-      lbCap.textContent = `${curLb + 1} / ${SHOTS.length} · ${SHOTS[curLb].title}`;
+      lbCap.textContent = `PLATE 0${curLb + 1} · ${SHOTS[curLb].title}`;
       lb.classList.add('open');
       lb.setAttribute('aria-hidden', 'false');
     }
-    function closeLb() {
-      lb.classList.remove('open');
-      lb.setAttribute('aria-hidden', 'true');
-    }
+    function closeLb() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); }
     document.querySelectorAll('[data-lb-index]').forEach(el => {
       el.addEventListener('click', () => openLb(Number(el.dataset.lbIndex)));
     });
@@ -1315,7 +890,6 @@
       if (e.key === 'ArrowRight') openLb(curLb + 1);
     });
 
-    // 复制 SHA256
     document.querySelectorAll('[data-copy]').forEach(btn => {
       btn.addEventListener('click', async () => {
         try {
@@ -1326,17 +900,6 @@
         } catch {}
       });
     });
-
-    // 目录滚动高亮
-    const tocLinks = [...document.querySelectorAll('.toc-link')];
-    const sections = tocLinks.map(a => document.querySelector(a.getAttribute('href')));
-    window.addEventListener('scroll', () => {
-      let active = 0;
-      sections.forEach((sec, i) => {
-        if (sec && sec.getBoundingClientRect().top <= 120) active = i;
-      });
-      tocLinks.forEach((a, i) => a.classList.toggle('is-active', i === active));
-    }, { passive: true });
   </script>
 </body>
 </html>
